@@ -134,6 +134,35 @@ test("problems are reported, and never replace a good photo", async () => {
   assert.ok(next["cats/thor-03"] && existsSync(path.join(target, "cats/thor-03.webp")));
 });
 
+for (const readsHeic of [true, false]) {
+  const where = readsHeic ? "with" : "without";
+  test(`a HEIC is judged by its name first, ${where} a converter`, async () => {
+    const { report } = await importPhotos({ source, target, known, accepts, manifest: {}, readsHeic });
+    assert.ok(report.unlisted.includes("cats/loki.HEIC"));
+    assert.equal(report.problems.filter((line) => line.includes("loki")).length, 0);
+  });
+
+  test(`an unreadable HEIC never replaces a good photo, ${where} a converter`, async () => {
+    await put("about/headshot.jpg", await jpeg(1200, 1500));
+    const { manifest } = await run();
+    const copies = ["", "-800", "-240"].map((end) => path.join(target, `about/headshot${end}.webp`));
+    const good = await Promise.all(copies.map((file) => readFile(file)));
+
+    // No system can read this, whether it has the converter or not.
+    await rm(path.join(source, "about/headshot.jpg"));
+    await put("about/headshot.HEIC", "not a photo");
+    const again = { source, target, known, accepts, manifest, readsHeic };
+    const { manifest: next, report } = await importPhotos(again);
+    await rm(path.join(source, "about/headshot.HEIC"));
+
+    const reported = report.problems.filter((line) => line.startsWith("about/headshot.HEIC: "));
+    assert.equal(reported.length, 1);
+    assert.match(reported[0], readsHeic ? /could not be read/ : /only be read on a Mac/);
+    assert.deepEqual(next["about/headshot"], manifest["about/headshot"]);
+    assert.deepEqual(await Promise.all(copies.map((file) => readFile(file))), good);
+  });
+}
+
 test("a photo taken off the list is reported until its copies are deleted", async () => {
   await put("about/headshot.jpg", await jpeg(1200, 1500));
   const { manifest } = await run();

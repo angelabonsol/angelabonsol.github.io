@@ -95,9 +95,18 @@ export async function readPhoto(file) {
 /**
  * Imports every photo in `source` that is in `known` (such as "cats/thor") or that `accepts`
  * recognizes, such as "cats/thor-04". `settings` gives the `crop` and `maxSize` of a photo, if any.
+ * `readsHeic` is for the tests, which check both kinds of computer on either.
  * Returns the new manifest and what happened to each file.
  */
-export async function importPhotos({ source, target, known, accepts, manifest, settings = () => ({}) }) {
+export async function importPhotos({
+  source,
+  target,
+  known,
+  accepts,
+  manifest,
+  settings = () => ({}),
+  readsHeic = canReadHeic,
+}) {
   const recognized = (id) => known.includes(id) || accepts(id);
   const folders = [...new Set(known.map((id) => path.posix.dirname(id)))];
   const report = { imported: [], unchanged: [], problems: [], missing: [], unlisted: [], unused: [] };
@@ -114,9 +123,8 @@ export async function importPhotos({ source, target, known, accepts, manifest, s
       const id = `${folder}/${toName(file.name)}`;
       const shown = `${folder}/${file.name}`;
       const extension = path.extname(file.name).toLowerCase();
-      if (file.isFile() && HEIC.has(extension) && !canReadHeic) {
-        report.problems.push(`${shown}: HEIC can only be read on a Mac. Export it as JPEG`);
-      } else if (!file.isFile() || !(FORMATS.has(extension) || HEIC.has(extension))) {
+      // The name comes before what this computer can read, so every system reports the same.
+      if (!file.isFile() || !(FORMATS.has(extension) || HEIC.has(extension))) {
         report.problems.push(`${shown}: not a supported format. Export it as JPEG or PNG`);
       } else if (!recognized(id)) {
         const elsewhere = known.find((other) => path.posix.basename(other) === toName(file.name));
@@ -125,6 +133,8 @@ export async function importPhotos({ source, target, known, accepts, manifest, s
         } else {
           report.unlisted.push(shown);
         }
+      } else if (HEIC.has(extension) && !readsHeic) {
+        report.problems.push(`${shown}: HEIC can only be read on a Mac. Export it as JPEG`);
       } else {
         found.set(id, [...(found.get(id) ?? []), file.name]);
       }
