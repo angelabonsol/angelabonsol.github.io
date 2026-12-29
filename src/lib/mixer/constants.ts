@@ -1,15 +1,25 @@
 import type { DeckInfo, MixerState } from "@/types/mixer";
 
 export const BPM = 96;
-export const PADS_PER_DECK = 4;
 
-export const DECK_A: DeckInfo = { id: "a", name: "Deck A", track: "Pop drums" };
-export const DECK_B: DeckInfo = { id: "b", name: "Deck B", track: "R&B bass" };
+export const DECK_A: DeckInfo = {
+  id: "a",
+  name: "Deck A",
+  track: "Pop drums",
+  pads: ["kick", "clap", "hi-hat", "percussion"],
+};
+export const DECK_B: DeckInfo = {
+  id: "b",
+  name: "Deck B",
+  track: "R&B bass",
+  pads: ["piano chord", "synth pluck", "bell", "sweep"],
+};
 
 export const INITIAL_MIXER_STATE: MixerState = {
-  decks: { a: { playing: false, volume: 0.8 }, b: { playing: false, volume: 0.8 } },
+  decks: { a: { status: "stopped", volume: 0.8 }, b: { status: "stopped", volume: 0.8 } },
   crossfade: 0.5,
   soundOn: false,
+  problem: null,
 };
 
 /** One turn at 33⅓ rpm. */

@@ -134,3 +134,31 @@ draws 18 times per frame, and only while it is on screen. With reduced motion, n
 
 Metal, vinyl and pads are CSS gradients and shadows, lit from the upper left. There are no
 images. This is the one place where the site's no-gradients rule does not apply.
+
+## 23. The audio engine owns the console's state
+
+React subscribes to the engine with `useSyncExternalStore` instead of keeping its own copy. The
+buttons and records can then only show what is really playing, and a failed start cannot look
+like a successful one. This replaced the `MixerEngine` interface from 04A.
+
+## 24. One engine for the page
+
+The engine is a single module-level object that touches no browser API until it is used. Static
+rendering, re-rendering and React Strict Mode therefore cannot create a second `AudioContext`.
+When the console leaves the page, the engine goes silent and its context is suspended.
+
+## 25. Loops rendered to memory
+
+Each loop is synthesized once into an `AudioBuffer`, then repeated by the browser at an exact
+sample. This costs little while playing, and a file can replace a loop without other changes.
+Loops are rendered one bar at a time, because scheduling every note at once was much slower.
+
+## 26. Tests without a test library
+
+`npm test` uses Node's built-in runner, which reads TypeScript directly from Node 22.18. Files
+under test import each other with a `.ts` extension, because Node requires it.
+
+## 27. Records moved by hand while changing speed
+
+Changing `playbackRate` on every frame kept restarting the animation, so records stood still and
+then jumped to full speed. `usePlatterSpin` now sets `currentTime` itself during the ramp.

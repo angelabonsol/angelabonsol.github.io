@@ -1,18 +1,21 @@
+import type { PlaybackStatus } from "@/types/mixer";
 import styles from "./PlayButton.module.css";
 
 interface PlayButtonProps {
-  playing: boolean;
+  status: PlaybackStatus;
   /** What it plays, for example "Deck A, Pop drums". */
   label: string;
   onToggle: () => void;
 }
 
-export function PlayButton({ playing, label, onToggle }: PlayButtonProps) {
+export function PlayButton({ status, label, onToggle }: PlayButtonProps) {
+  const playing = status === "playing";
   return (
     <button
       type="button"
       className={styles.button}
-      data-playing={playing}
+      data-status={status}
+      aria-busy={status === "loading"}
       aria-label={`${playing ? "Pause" : "Play"} ${label}`}
       onClick={onToggle}
     >

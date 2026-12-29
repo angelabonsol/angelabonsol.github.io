@@ -54,17 +54,19 @@ There is one breakpoint, 768px: base styles are mobile, and `min-width: 768px` a
 
 | Part | Role |
 | --- | --- |
-| `types/mixer.ts` | State types, and the `MixerEngine` interface that audio will implement |
+| `types/mixer.ts` | The console's state types |
 | `lib/mixer/constants.ts` | Tempo, deck names, starting values and tuning numbers |
 | `lib/mixer/math.ts` | Rose curve, flower layers and knob angle, with no React or browser code |
-| `hooks/useMixerControls` | The only owner of console state |
+| `lib/audio/` | The audio engine, which owns the console's state. See [audio.md](audio.md) |
+| `hooks/useMixerControls` | Subscribes React to the engine and prepares sounds in advance |
 | `hooks/usePlatterSpin` | Turns a record without re-rendering React |
 | `mixer/DJConsole`, `mixer/Deck` | Connect state to controls and place them on the grid |
 | `mixer/VinylRecord`, `RotaryKnob`, `PerformancePad`, `PlayButton`, `Crossfader` | Controls |
+| `mixer/AudioProblem` | The message and retry button when audio stops or cannot start |
 | `mixer/MixerDisplay`, `mixer/FlowerVisualizer` | The screen, and the Canvas drawing on it |
 
-Controls take a value and a callback and know nothing about audio. A user action goes to
-`useMixerControls`, which updates the state and calls the engine if there is one.
+Controls take a value and a callback and know nothing about audio. A user action calls the
+engine; the engine changes its state; React draws that state.
 
 ### Editing content
 
@@ -89,6 +91,7 @@ Component styles live beside each component in a `.module.css` file and use the 
 | `npm run dev` | Development server at http://localhost:3000 |
 | `npm run typecheck` | Generate route types, then check TypeScript |
 | `npm run lint` | ESLint; warnings fail |
+| `npm test` | Tests for the audio and mixer math |
 | `npm run build` | Production export into `out/` |
 | `npx serve out` | Preview the export (`next start` does not support static export) |
 

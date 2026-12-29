@@ -1,44 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { type RefObject, useEffect, useSyncExternalStore } from "react";
+import { audioEngine } from "@/lib/audio/AudioEngine";
 import { INITIAL_MIXER_STATE } from "@/lib/mixer/constants";
-import { clamp } from "@/lib/mixer/math";
-import type { DeckId, DeckState, MixerEngine } from "@/types/mixer";
 
-/** The single owner of the console's state. Each action also informs the engine, if any. */
-export function useMixerControls(engine?: MixerEngine) {
-  const [state, setState] = useState(INITIAL_MIXER_STATE);
+/** Connects the console to the audio engine, which owns all of its state. */
+export function useMixerControls(consoleRef: RefObject<HTMLElement | null>) {
+  const state = useSyncExternalStore(
+    audioEngine.subscribe,
+    audioEngine.getState,
+    () => INITIAL_MIXER_STATE,
+  );
 
-  const updateDeck = (id: DeckId, change: Partial<DeckState>) =>
-    setState((current) => ({
-      ...current,
-      decks: { ...current.decks, [id]: { ...current.decks[id], ...change } },
-    }));
+  useEffect(() => () => audioEngine.release(), []);
 
-  return {
-    state,
-    togglePlaying(id: DeckId) {
-      const playing = !state.decks[id].playing;
-      updateDeck(id, { playing });
-      engine?.setPlaying(id, playing);
-    },
-    setVolume(id: DeckId, value: number) {
-      const volume = clamp(value);
-      updateDeck(id, { volume });
-      engine?.setVolume(id, volume);
-    },
-    setCrossfade(value: number) {
-      const crossfade = clamp(value);
-      setState((current) => ({ ...current, crossfade }));
-      engine?.setCrossfade(crossfade);
-    },
-    toggleSound() {
-      const soundOn = !state.soundOn;
-      setState((current) => ({ ...current, soundOn }));
-      engine?.setSoundOn(soundOn);
-    },
-    triggerPad(id: DeckId, pad: number) {
-      engine?.triggerPad(id, pad);
-    },
-  };
+  // Sounds are created as the console comes near, so the page loads without waiting for them
+  // and the first press still responds quickly.
+  useEffect(() => {
+    if (!consoleRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        void audioEngine.prepare();
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(consoleRef.current);
+    return () => observer.disconnect();
+  }, [consoleRef]);
+
+  return { state, engine: audioEngine };
 }

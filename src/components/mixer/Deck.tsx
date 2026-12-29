@@ -1,4 +1,3 @@
-import { PADS_PER_DECK } from "@/lib/mixer/constants";
 import type { DeckInfo, DeckState } from "@/types/mixer";
 import layout from "./DJConsole.module.css";
 import { PerformancePad } from "./PerformancePad";
@@ -14,25 +13,23 @@ interface DeckProps {
   onPad: (pad: number) => void;
 }
 
-const PADS = Array.from({ length: PADS_PER_DECK }, (_, i) => i);
-
 /**
  * One deck's controls. The group has no box of its own: each part is placed directly on
  * the console's grid, so the mobile layout can move it without a second copy.
  */
 export function Deck({ deck, state, onTogglePlaying, onVolumeChange, onPad }: DeckProps) {
-  const { id, name, track } = deck;
+  const { id, name, track, pads } = deck;
   return (
     <div role="group" aria-label={`${name}, ${track}`} className={layout.deck} data-deck={id}>
       <div className={layout.vinyl}>
-        <VinylRecord deck={deck} playing={state.playing} />
+        <VinylRecord deck={deck} playing={state.status === "playing"} />
       </div>
       <p className={layout.name}>
         <span>{name}</span>
         <strong>{track}</strong>
       </p>
       <div className={layout.play}>
-        <PlayButton playing={state.playing} label={`${name}, ${track}`} onToggle={onTogglePlaying} />
+        <PlayButton status={state.status} label={`${name}, ${track}`} onToggle={onTogglePlaying} />
       </div>
       <div className={layout.knob}>
         <RotaryKnob label={`${name} volume`} value={state.volume} onChange={onVolumeChange} />
@@ -41,8 +38,12 @@ export function Deck({ deck, state, onTogglePlaying, onVolumeChange, onPad }: De
         </span>
       </div>
       <div className={layout.pads}>
-        {PADS.map((pad) => (
-          <PerformancePad key={pad} label={`${name} pad ${pad + 1}`} onTrigger={() => onPad(pad)} />
+        {pads.map((sound, pad) => (
+          <PerformancePad
+            key={sound}
+            label={`${name} pad ${pad + 1}, ${sound}`}
+            onTrigger={() => onPad(pad)}
+          />
         ))}
       </div>
     </div>

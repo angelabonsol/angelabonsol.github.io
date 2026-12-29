@@ -12,6 +12,8 @@ import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
  */
 export function usePlatterSpin(ref: RefObject<HTMLElement | null>, playing: boolean) {
   const animationRef = useRef<Animation | null>(null);
+  /** 0 at rest, 1 at full speed. */
+  const speedRef = useRef(0);
   const reducedMotion = usePrefersReducedMotion();
   const spinning = playing && !reducedMotion;
 
@@ -21,27 +23,38 @@ export function usePlatterSpin(ref: RefObject<HTMLElement | null>, playing: bool
       { duration: REVOLUTION_MS, iterations: Infinity },
     );
     if (!animation) return;
-    animation.playbackRate = 0;
     animation.pause();
     animationRef.current = animation;
+    speedRef.current = 0;
     return () => animation.cancel();
   }, [ref]);
 
   useEffect(() => {
     const animation = animationRef.current;
     const target = spinning ? 1 : 0;
-    if (!animation || animation.playbackRate === target) return;
+    if (!animation || speedRef.current === target) return;
 
-    const from = animation.playbackRate;
-    const start = performance.now();
+    // While the speed changes, the record is moved by hand. Changing `playbackRate` on every
+    // frame would keep restarting the animation, and it would stand still until the end.
+    let position = Number(animation.currentTime ?? 0);
+    animation.pause();
+    animation.currentTime = position;
+
+    let previous = performance.now();
     let frame = 0;
     const step = (now: number) => {
-      const progress = Math.min(1, Math.max(0, now - start) / SPIN_RAMP_MS);
-      animation.playbackRate = from + (target - from) * progress;
-      if (progress < 1) frame = requestAnimationFrame(step);
-      else if (!spinning) animation.pause();
+      const elapsed = Math.max(0, now - previous);
+      previous = now;
+      const change = elapsed / SPIN_RAMP_MS;
+      speedRef.current = spinning
+        ? Math.min(1, speedRef.current + change)
+        : Math.max(0, speedRef.current - change);
+      position += elapsed * speedRef.current;
+      animation.currentTime = position;
+
+      if (speedRef.current !== target) frame = requestAnimationFrame(step);
+      else if (spinning) animation.play();
     };
-    animation.play();
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, [spinning]);
