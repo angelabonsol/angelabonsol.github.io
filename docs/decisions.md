@@ -162,3 +162,19 @@ under test import each other with a `.ts` extension, because Node requires it.
 
 Changing `playbackRate` on every frame kept restarting the animation, so records stood still and
 then jumped to full speed. `usePlatterSpin` now sets `currentTime` itself during the ramp.
+
+## 28. Smoothing by time, not by frame
+
+The analyser's own smoothing advances once per read, so a 30 fps phone and a 120 fps laptop would
+show different motion. It is switched off, and the visualizer smooths by elapsed seconds.
+
+## 29. Canvas 2D for the flower
+
+Canvas needs no shaders and no library. The first version ran at 17 fps on Intel graphics, so the
+glow became one small enlarged copy instead of a wide stroke per curve, which brought it to
+nearly 60 with the same look.
+
+## 30. The motion logic has no browser code
+
+`updateFlower` takes numbers and changes numbers. Silence, muting, pausing, reduced motion and
+the loudest possible moment are therefore tested in milliseconds, without a browser.

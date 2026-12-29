@@ -28,7 +28,9 @@ export function createMixGraph(context: BaseAudioContext, state: MixerState): Mi
   });
   const volume = new GainNode(context, { gain: MASTER_VOLUME });
   const mute = new GainNode(context, { gain: state.soundOn ? 1 : 0 });
-  const analyser = new AnalyserNode(context, { fftSize: 2048, smoothingTimeConstant: 0.8 });
+  // Unsmoothed: the built-in smoothing advances once per read, so it would depend on the
+  // frame rate. Visuals smooth by elapsed time instead.
+  const analyser = new AnalyserNode(context, { fftSize: 2048, smoothingTimeConstant: 0 });
   bus.connect(compressor).connect(volume).connect(mute).connect(analyser);
   analyser.connect(context.destination);
 

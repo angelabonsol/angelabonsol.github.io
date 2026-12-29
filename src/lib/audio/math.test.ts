@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   bandEnergy,
   equalPowerGains,
+  frequencyBins,
   loopPosition,
   midiToFrequency,
   rootMeanSquare,
@@ -50,12 +51,24 @@ test("notes convert to frequencies", () => {
   near(midiToFrequency(60), 261.6256, 0.0001);
 });
 
+test("frequencies map to FFT bins using the real sample rate", () => {
+  // 44100 / 2048 is about 21.5 Hz per bin.
+  assert.deepEqual(frequencyBins(20, 250, 44100, 2048), { first: 1, last: 11 });
+  assert.deepEqual(frequencyBins(20, 250, 48000, 2048), { first: 1, last: 10 });
+  assert.deepEqual(frequencyBins(2000, 12000, 44100, 2048), { first: 93, last: 557 });
+});
+
+test("bands stop at the Nyquist frequency", () => {
+  assert.deepEqual(frequencyBins(2000, 12000, 16000, 2048), { first: 256, last: 1023 });
+  assert.deepEqual(frequencyBins(9000, 12000, 16000, 2048), { first: 1023, last: 1023 });
+});
+
 test("signal levels", () => {
   const data = new Uint8Array(1000);
   data.fill(255, 0, 100);
-  assert.equal(bandEnergy(data, 40000, 0, 2000), 1);
-  assert.equal(bandEnergy(data, 40000, 2000, 20000), 0);
-  near(bandEnergy(data, 40000, 0, 4000), 0.5);
+  assert.equal(bandEnergy(data, { first: 0, last: 99 }), 1);
+  assert.equal(bandEnergy(data, { first: 100, last: 999 }), 0);
+  near(bandEnergy(data, { first: 0, last: 199 }), 0.5);
   assert.equal(rootMeanSquare(new Float32Array(8)), 0);
   assert.equal(rootMeanSquare(new Float32Array([0.5, -0.5])), 0.5);
 });

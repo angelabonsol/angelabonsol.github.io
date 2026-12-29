@@ -29,7 +29,3 @@ export const SPIN_RAMP_MS = 700;
 
 /** Pointer travel, in pixels, that takes a knob from minimum to maximum. */
 export const KNOB_TRAVEL_PX = 160;
-
-/** An even k gives a rose curve 2k petals. */
-export const ROSE_K = 4;
-export const FLOWER_LAYERS = 18;

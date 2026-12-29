@@ -1,4 +1,5 @@
-import { BPM, ROSE_K } from "@/lib/mixer/constants";
+import { BPM } from "@/lib/mixer/constants";
+import { ROSE_K } from "@/lib/visualization/constants";
 import { FlowerVisualizer } from "./FlowerVisualizer";
 import styles from "./MixerDisplay.module.css";
 

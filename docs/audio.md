@@ -65,12 +65,8 @@ message in the browser's developer console; a longer one repeats after 20 second
 you made or have licensed for a public website. Then update "There are no recordings here" in
 `src/content/music.ts`, and the deck and pad names in `src/lib/mixer/constants.ts`.
 
-## For the flower (04C)
+## Signal data for visuals
 
-`audioEngine.analyser` is `null` until audio starts. Then, once per frame:
-
-```ts
-const levels = audioEngine.analyser?.getLevels(); // amplitude, low, mid, high
-```
-
-The same object is refilled each time, so do not store it or put it in React state.
+`audioEngine.analyser` is `null` unless audio is running. `getLevels()` returns loudness, bass,
+midrange and treble, and `audioEngine.getPosition()` returns seconds into the loop. Levels refill
+one object, so do not store it. [visualizer.md](visualizer.md) describes how the flower uses them.

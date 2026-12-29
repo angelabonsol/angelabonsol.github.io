@@ -22,19 +22,31 @@ export function midiToFrequency(note: number): number {
   return 440 * 2 ** ((note - 69) / 12);
 }
 
-/** Average of byte frequency data between two frequencies, from 0 to 1. */
-export function bandEnergy(
-  data: Uint8Array,
-  sampleRate: number,
+/**
+ * The first and last FFT bins inside a frequency range. Bins are sampleRate / fftSize apart,
+ * and none lies above half the sample rate (the Nyquist frequency).
+ */
+export function frequencyBins(
   lowHz: number,
   highHz: number,
+  sampleRate: number,
+  fftSize: number,
+): { first: number; last: number } {
+  const binHz = sampleRate / fftSize;
+  const highest = fftSize / 2 - 1;
+  const first = Math.min(highest, Math.max(0, Math.ceil(lowHz / binHz)));
+  const last = Math.min(highest, Math.max(first, Math.floor(highHz / binHz)));
+  return { first, last };
+}
+
+/** Average of byte frequency data between two bins, from 0 to 1. */
+export function bandEnergy(
+  data: Uint8Array,
+  { first, last }: { first: number; last: number },
 ): number {
-  const binHz = sampleRate / 2 / data.length;
-  const first = Math.min(data.length - 1, Math.floor(lowHz / binHz));
-  const last = Math.min(data.length, Math.max(first + 1, Math.ceil(highHz / binHz)));
   let total = 0;
-  for (let i = first; i < last; i++) total += data[i] ?? 0;
-  return total / (last - first) / 255;
+  for (let i = first; i <= last; i++) total += data[i] ?? 0;
+  return total / (last - first + 1) / 255;
 }
 
 /** Root mean square of a waveform: its overall level. */

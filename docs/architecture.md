@@ -56,14 +56,18 @@ There is one breakpoint, 768px: base styles are mobile, and `min-width: 768px` a
 | --- | --- |
 | `types/mixer.ts` | The console's state types |
 | `lib/mixer/constants.ts` | Tempo, deck names, starting values and tuning numbers |
-| `lib/mixer/math.ts` | Rose curve, flower layers and knob angle, with no React or browser code |
+| `lib/mixer/math.ts` | Knob angle and clamping |
+| `lib/visualization/` | The flower. See [visualizer.md](visualizer.md) |
 | `lib/audio/` | The audio engine, which owns the console's state. See [audio.md](audio.md) |
 | `hooks/useMixerControls` | Subscribes React to the engine and prepares sounds in advance |
 | `hooks/usePlatterSpin` | Turns a record without re-rendering React |
 | `mixer/DJConsole`, `mixer/Deck` | Connect state to controls and place them on the grid |
 | `mixer/VinylRecord`, `RotaryKnob`, `PerformancePad`, `PlayButton`, `Crossfader` | Controls |
 | `mixer/AudioProblem` | The message and retry button when audio stops or cannot start |
-| `mixer/MixerDisplay`, `mixer/FlowerVisualizer` | The screen, and the Canvas drawing on it |
+| `mixer/MixerDisplay`, `mixer/FlowerVisualizer` | The screen, and the canvas on it |
+| `hooks/useFlowerVisualizer` | The one animation loop, which reads the engine without re-rendering React |
+| `mixer/MathExplanation`, `mixer/MathTopics` | "The math behind the mix": the disclosure, and its four topics |
+| `mixer/RoseCurveDemo`, `mixer/CrossfadeDemo` | Interactive figures, separate from the mixer |
 
 Controls take a value and a callback and know nothing about audio. A user action calls the
 engine; the engine changes its state; React draws that state.

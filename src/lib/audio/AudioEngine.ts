@@ -43,9 +43,18 @@ export class AudioEngine {
     return () => this.listeners.delete(listener);
   };
 
-  /** Live signal data for visuals, or null until audio has started. */
+  /**
+   * Live signal data for visuals, or null while no audio is running. A suspended context
+   * would keep repeating its last reading.
+   */
   get analyser(): AudioAnalyser | null {
-    return this.graph?.analyser ?? null;
+    return this.context?.state === "running" ? (this.graph?.analyser ?? null) : null;
+  }
+
+  /** Seconds into the loop, or null when no deck is playing. */
+  getPosition(): number | null {
+    if (!this.context || this.playingDecks().length === 0) return null;
+    return this.transport.positionAt(this.context.currentTime);
   }
 
   /** Creates every sound ahead of time. Needs no user gesture and plays nothing. */

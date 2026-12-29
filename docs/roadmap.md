@@ -6,7 +6,7 @@
 - [ ] 04 Interactive DJ console and mathematics
   - [x] 04A Interface, controls and flower (mockup comparison pending)
   - [x] 04B Audio engine (listening check pending)
-  - [ ] 04C Flower that responds to the music
+  - [x] 04C Flower that responds to the music (mockup comparison pending)
 - [ ] 05 Personal gallery and contact
 - [ ] 06 Accessibility, testing and deployment
 
@@ -46,13 +46,6 @@ To roll back, switch the source back to the `master` branch while those files re
 
 `SectionPlaceholder` holds the `#contact` anchor. Replace it with the real section, keeping the
 `id`, and delete the component.
-
-## Phase 04C: reactive flower
-
-1. Read `audioEngine.analyser?.getLevels()` in the existing frame loop of `FlowerVisualizer`.
-2. Smooth it, then pass it to the `energy` argument of `flowerLayers`.
-3. Keep the flower still with reduced motion, and calm when nothing plays or Sound is off.
-4. Extend "The flower" in `src/content/music.ts`.
 
 ## Assets needed
 

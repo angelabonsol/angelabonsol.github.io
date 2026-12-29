@@ -1,12 +1,15 @@
-import { bandEnergy, rootMeanSquare } from "./math.ts";
+import { bandEnergy, frequencyBins, rootMeanSquare } from "./math.ts";
 
 export interface SignalLevels {
   /** Overall level. Each value is 0 to 1. */
   amplitude: number;
-  low: number;
+  bass: number;
   mid: number;
-  high: number;
+  treble: number;
 }
+
+/** In hertz. */
+const BANDS = { bass: [20, 250], mid: [250, 2000], treble: [2000, 12000] } as const;
 
 /**
  * Reads the master signal for visuals. Every method refills and returns the same object, so
@@ -16,12 +19,20 @@ export class AudioAnalyser {
   private readonly node: AnalyserNode;
   private readonly frequencies: Uint8Array<ArrayBuffer>;
   private readonly waveform: Float32Array<ArrayBuffer>;
-  private readonly levels: SignalLevels = { amplitude: 0, low: 0, mid: 0, high: 0 };
+  private readonly bins: Record<keyof typeof BANDS, { first: number; last: number }>;
+  private readonly levels: SignalLevels = { amplitude: 0, bass: 0, mid: 0, treble: 0 };
 
   constructor(node: AnalyserNode) {
     this.node = node;
     this.frequencies = new Uint8Array(node.frequencyBinCount);
     this.waveform = new Float32Array(node.fftSize);
+    const getBins = ([low, high]: readonly [number, number]) =>
+      frequencyBins(low, high, node.context.sampleRate, node.fftSize);
+    this.bins = {
+      bass: getBins(BANDS.bass),
+      mid: getBins(BANDS.mid),
+      treble: getBins(BANDS.treble),
+    };
   }
 
   getFrequencyData(): Uint8Array {
@@ -35,12 +46,11 @@ export class AudioAnalyser {
   }
 
   getLevels(): SignalLevels {
-    const { sampleRate } = this.node.context;
     const data = this.getFrequencyData();
     this.levels.amplitude = Math.min(1, rootMeanSquare(this.getTimeDomainData()));
-    this.levels.low = bandEnergy(data, sampleRate, 20, 250);
-    this.levels.mid = bandEnergy(data, sampleRate, 250, 4000);
-    this.levels.high = bandEnergy(data, sampleRate, 4000, 16000);
+    this.levels.bass = bandEnergy(data, this.bins.bass);
+    this.levels.mid = bandEnergy(data, this.bins.mid);
+    this.levels.treble = bandEnergy(data, this.bins.treble);
     return this.levels;
   }
 }
