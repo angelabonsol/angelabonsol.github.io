@@ -1,4 +1,4 @@
-import type { ContentLink, Portfolio } from "@/types/content";
+import type { Portfolio } from "@/types/content";
 
 export const portfolio: Portfolio = {
   name: "Angela Bonsol",
@@ -24,18 +24,3 @@ export const portfolio: Portfolio = {
     { label: "GitHub", href: "https://github.com/angelabonsol" },
   ],
 };
-
-export const featuredArticles: readonly ContentLink[] = [
-  {
-    label: "Pace University News: Meet Angela Bonsol",
-    href: "https://www.pace.edu/news/meet-angela-bonsol",
-  },
-  {
-    label: "Pace Press: Get to know Women in Tech at the University",
-    href: "https://thepacepress.org/4520/features/get-to-know-women-in-tech-at-the-university/",
-  },
-  {
-    label: "JUMP For Women: November Newsletter (PDF)",
-    href: "/documents/JumpArticle.pdf",
-  },
-];

@@ -4,7 +4,7 @@ import type { Section, SectionId } from "@/types/content";
 export const sections: readonly Section[] = [
   { id: "home", navLabel: "Home", title: "Home" },
   { id: "music", navLabel: "Music", title: "Mix a little" },
-  { id: "journey", navLabel: "Journey", title: "My journey" },
+  { id: "journey", navLabel: "Journey", title: "My Journey" },
   { id: "about", navLabel: "About", title: "About me" },
   { id: "contact", navLabel: "Contact", title: "Let’s connect" },
 ];
@@ -17,3 +17,10 @@ const navOrder: readonly SectionId[] = ["home", "journey", "music", "about", "co
 export const navSections: readonly Section[] = navOrder.flatMap((id) =>
   sections.filter((section) => section.id === id),
 );
+
+/** The anchor and heading for a section, ready to spread onto <Section>. */
+export function getSection(id: SectionId): Pick<Section, "id" | "title"> {
+  const section = sections.find((item) => item.id === id);
+  if (!section) throw new Error(`Unknown section: ${id}`);
+  return { id: section.id, title: section.title };
+}

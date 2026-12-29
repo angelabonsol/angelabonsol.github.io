@@ -1,16 +1,18 @@
+import { About } from "@/components/sections/About";
+import { Education } from "@/components/sections/Education";
 import { Hero } from "@/components/sections/Hero";
+import { Journey } from "@/components/sections/Journey/Journey";
 import { SectionPlaceholder } from "@/components/sections/SectionPlaceholder";
-import { sections } from "@/content/sections";
 
 export default function HomePage() {
   return (
     <main id="main" tabIndex={-1}>
       <Hero />
-      {sections
-        .filter(({ id }) => id !== "home")
-        .map((section) => (
-          <SectionPlaceholder key={section.id} section={section} />
-        ))}
+      <SectionPlaceholder id="music" />
+      <Journey />
+      <About />
+      <Education />
+      <SectionPlaceholder id="contact" />
     </main>
   );
 }

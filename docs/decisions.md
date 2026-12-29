@@ -82,3 +82,27 @@ line breaks therefore hold at every width, which viewport units could not guaran
 
 `BonsolHeadshot.webp` is the same photo as `BonsolHeadshot.png` at 52 KB instead of 459 KB.
 Static export does not compress images, so it was converted once. The PNG is kept.
+
+## 14. Wordmark color
+
+The wordmark uses `--color-brand-pink` (#FF69B4) at Angela's request. Its contrast is 2.65:1 on
+white and 2.14:1 on blush. WCAG exempts logos, so this is not a failure, but the small mobile
+wordmark is harder to read. Do not use this color for any other text.
+
+## 15. Accordion
+
+Each `AccordionItem` is a Client Component that holds one boolean. Its content is passed in as
+`children`, so that content stays server-rendered. Native `<details>` would need no JavaScript,
+but animating it to its natural height is not supported consistently across browsers.
+
+## 16. Image slots
+
+Content files describe an `ImageSlot`: a placeholder label and an optional image. Adding a photo
+is a data change, and the layout is the same before and after.
+
+## 17. Sources for facts
+
+Angela's brief comes first, then the résumé, the original site, floramorie.com and the itch.io
+pages. Two games have no published description, so none is shown. Game previews are the cover
+images from their itch.io pages, resized and stored here. They replace the itch.io iframes, so
+visitors load nothing from itch.io until they follow a link.

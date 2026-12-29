@@ -38,6 +38,30 @@ hosted on GitHub Pages at angelabonsol.com. There is no server or database.
 `src/content/sections.ts` defines the sections, their page order and their navigation order.
 There is one breakpoint, 768px: base styles are mobile, and `min-width: 768px` adds desktop.
 
+### Journey, About and Education
+
+| Component | Runs in the browser | Role |
+| --- | --- | --- |
+| `sections/Journey/` | No | The three categories and their panels |
+| `sections/About`, `sections/Education` | No | Those sections |
+| `ui/AccordionItem` | Yes | Open state only; its content is rendered at build time |
+| `ui/Section` | No | Anchor, heading and spacing for a section |
+| `ui/MediaFrame` | No | An image, or a labeled placeholder of the same shape |
+| `ui/ExperienceItem`, `ui/ProjectShowcase`, `ui/Timeline` | No | Data-driven lists |
+| `ui/PhotoGallery`, `ui/PressList`, `ui/TechList` | No | Data-driven lists |
+
+### Editing content
+
+| To change | Edit |
+| --- | --- |
+| Jobs | `src/content/experience.ts` |
+| Projects | `src/content/projects.ts` |
+| Floramorie | `src/content/floramorie.ts` |
+| Leadership, event photos and press | `src/content/leadership.ts` |
+| Category names and subtitles | `src/content/journey.ts` |
+| About text and photo | `src/content/about.ts` |
+| Degrees | `src/content/education.ts` |
+
 Component styles live beside each component in a `.module.css` file and use the tokens.
 
 ## Commands

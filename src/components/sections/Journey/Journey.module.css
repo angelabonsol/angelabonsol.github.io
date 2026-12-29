@@ -1,0 +1,77 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.subsection,
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.subsection > * {
+  width: 100%;
+}
+
+.subheading {
+  font-size: var(--text-subheading);
+  font-style: italic;
+}
+
+.introduction {
+  max-width: 44rem;
+  font-size: var(--text-lead);
+}
+
+.role {
+  font-size: var(--text-lead);
+  font-weight: 500;
+}
+
+.columns,
+.halves,
+.divisions {
+  display: grid;
+  gap: 2.5rem var(--column-gap);
+}
+
+/* Floramorie's own colors, used only inside its project imagery. */
+.floramoriePreview {
+  --frame-ratio: 4 / 3;
+  --frame-background: #123d2d;
+  --frame-color: #f7eedb;
+}
+
+.division {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: var(--divider);
+}
+
+.divisionName {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .divisions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .floramoriePreview {
+    --frame-ratio: 16 / 9;
+  }
+}

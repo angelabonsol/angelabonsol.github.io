@@ -2,7 +2,7 @@
 
 - [x] 01 Repository migration and foundation (portfolio.css still to be supplied)
 - [x] 02 Design system, navigation and hero (built from the written spec; mockup comparison pending)
-- [ ] 03 My Journey, About Me and Education
+- [x] 03 My Journey, About Me and Education (photos and mockup comparison pending)
 - [ ] 04 Interactive DJ console and mathematics
 - [ ] 05 Personal gallery and contact
 - [ ] 06 Accessibility, testing and deployment
@@ -41,13 +41,20 @@ To roll back, switch the source back to the `master` branch while those files re
 
 ## Temporary pieces
 
-`SectionPlaceholder` holds the `#music`, `#journey`, `#about` and `#contact` anchors. Replace
+`SectionPlaceholder` holds the `#music` and `#contact` anchors. Replace
 each one with its real section, keeping the `id`, and delete the component after the last.
 
 ## Assets needed
 
 - A larger headshot. The current file is 554 x 487 px, which looks soft on high-density screens.
 - An updated `BonsolResume.pdf`. The `.docx` is newer.
+- A New York photograph for About. It is cropped to 4:5 on desktop and 3:2 on mobile.
+- Women in Tech and Sunflower Hack event photos, with permission from the people in them.
+- An approved Floramorie website screenshot (16:9).
+- A signature, if the script font is to be replaced.
+
+Every placeholder must be filled or removed before launch. To fill one, add the file to
+`public/images/` and set `image` on the slot in `src/content/`.
 
 ## Before the gallery ships
 

@@ -15,7 +15,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--target-min);
-  color: var(--color-rose);
+  color: var(--color-brand-pink);
   font-family: var(--font-heading);
   font-size: var(--text-wordmark);
   line-height: 1;
