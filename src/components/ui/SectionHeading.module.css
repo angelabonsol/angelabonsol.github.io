@@ -1,0 +1,5 @@
+.heading {
+  /* The limit only matters with enlarged text, where one long word could leave the page. */
+  font-size: min(var(--text-section), 17vw);
+  letter-spacing: -0.02em;
+}

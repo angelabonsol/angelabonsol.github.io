@@ -1,0 +1,74 @@
+.button {
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(145deg, #fffaf5, var(--mixer-champagne) 45%, #cdb196) padding-box,
+    conic-gradient(
+        from 315deg,
+        #fff3e2,
+        var(--mixer-gold) 20%,
+        #8f6b48 45%,
+        var(--mixer-gold) 62%,
+        #f3dcc0 85%,
+        #fff3e2
+      )
+      border-box;
+  box-shadow:
+    0 0 0 1px rgb(110 78 54 / 35%),
+    0 0 0 4px rgb(120 88 64 / 12%),
+    2px 5px 9px rgb(84 56 40 / 42%),
+    inset 1px 1px 2px rgb(255 255 255 / 90%),
+    inset -2px -2px 4px rgb(130 94 66 / 30%);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms ease-out;
+}
+
+.icon {
+  width: 46%;
+}
+
+.button:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow:
+    0 0 0 1px rgb(110 78 54 / 45%),
+    0 0 0 4px rgb(120 88 64 / 12%),
+    0 1px 2px rgb(84 56 40 / 45%),
+    inset 2px 3px 6px rgb(110 78 54 / 45%);
+}
+
+@media (hover: hover) {
+  .button:hover:not(:active) {
+    filter: brightness(1.03);
+  }
+}
+
+.button[data-status="playing"]:not(:active) {
+  box-shadow:
+    0 0 0 1px rgb(110 78 54 / 35%),
+    0 0 0 4px rgb(243 166 188 / 55%),
+    0 0 14px 3px rgb(255 133 179 / 40%),
+    2px 5px 9px rgb(84 56 40 / 35%),
+    inset 1px 1px 2px rgb(255 255 255 / 90%);
+}
+
+.button[data-status="loading"] .icon {
+  animation: wait 600ms ease-in-out infinite alternate;
+}
+
+.button:focus-visible {
+  outline-offset: 5px;
+}
+
+@keyframes wait {
+  to {
+    opacity: 0.3;
+  }
+}

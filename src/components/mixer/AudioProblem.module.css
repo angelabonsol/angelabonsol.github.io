@@ -1,0 +1,31 @@
+/* On a phone the console is taller than the screen, so the message follows the reader. */
+.region {
+  position: sticky;
+  z-index: 2;
+  top: calc(var(--nav-height) + 0.5rem);
+}
+
+.problem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-bottom: 1rem;
+  padding: 0.25rem 1rem;
+  border-radius: 1rem;
+  background: var(--color-paper);
+  box-shadow: 0 2px 12px rgb(96 66 50 / 18%);
+}
+
+.retry {
+  min-height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-rose);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  cursor: pointer;
+}

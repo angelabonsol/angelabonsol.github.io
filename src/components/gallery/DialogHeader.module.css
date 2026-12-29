@@ -1,0 +1,50 @@
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.description {
+  max-width: 40rem;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--color-rose);
+  font-weight: 500;
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  margin-right: -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--color-rose);
+}
+
+@media (max-height: 34rem) {
+  .description {
+    display: none;
+  }
+}

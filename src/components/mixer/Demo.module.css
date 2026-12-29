@@ -1,0 +1,210 @@
+.demo {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.demo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.rose {
+  max-width: 17rem;
+  margin-inline: auto;
+  stroke-width: 6;
+}
+
+.demo .petals {
+  fill: rgb(255 105 180 / 14%);
+  stroke: var(--color-rose);
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.graph {
+  --line-a: var(--color-rose);
+  --line-b: #7c55b8;
+}
+
+.demo .gainA,
+.demo .gainB,
+.demo .power {
+  stroke-width: 2.5;
+}
+
+.demo .gainA {
+  stroke: var(--line-a);
+}
+
+.demo .gainB {
+  stroke: var(--line-b);
+}
+
+.demo .power {
+  stroke: var(--color-ink);
+}
+
+.demo .beat {
+  stroke: color-mix(in srgb, var(--color-rose) 45%, transparent);
+  stroke-width: 2.5;
+}
+
+.demo .tick {
+  fill: var(--color-ink);
+  stroke: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.demo .straight {
+  stroke: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.demo .marker {
+  stroke: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.dotA,
+.dotB {
+  stroke: var(--color-paper);
+  stroke-width: 2;
+}
+
+.dotA {
+  fill: var(--line-a);
+}
+
+.dotB {
+  fill: var(--line-b);
+}
+
+.legend {
+  display: grid;
+  /* Two columns, or one when enlarged text leaves too little room. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr));
+  gap: 0.375rem 1.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.legend div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A sample of the line each value belongs to. */
+.legend div::before {
+  content: "";
+  flex: none;
+  width: 1rem;
+  border-top: 2.5px solid var(--color-ink);
+}
+
+.legend [data-line="a"]::before {
+  border-color: var(--color-rose);
+}
+
+.legend [data-line="b"]::before {
+  border-color: #7c55b8;
+}
+
+.legend [data-line="straight"]::before {
+  border-top: 1.5px dashed color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+.legend dd {
+  margin: 0 0 0 auto;
+  font-family: var(--font-mono);
+}
+
+.vinyl {
+  max-width: 13rem;
+  margin-inline: auto;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.vinyl:active {
+  cursor: grabbing;
+}
+
+.demo .disc {
+  fill: var(--mixer-vinyl);
+}
+
+.demo .vinyl {
+  stroke: rgb(255 255 255 / 18%);
+}
+
+.demo .discLabel {
+  fill: var(--mixer-pink);
+}
+
+.demo .needle {
+  stroke: var(--color-brand-pink);
+  stroke-width: 3;
+}
+
+.demo .hub {
+  fill: var(--color-paper);
+}
+
+.values {
+  display: grid;
+  /* Two columns, or one when enlarged text leaves too little room. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr));
+  gap: 0.375rem 1.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.values div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.values dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  min-height: var(--target-min);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.slider input {
+  width: 100%;
+  height: var(--target-min);
+  margin: 0;
+  accent-color: var(--color-rose);
+  cursor: pointer;
+  /* Vertical swipes still scroll the page. */
+  touch-action: pan-y;
+}

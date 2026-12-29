@@ -1,0 +1,306 @@
+import type { GalleryCategory, GalleryPhoto } from "@/types/gallery";
+import { photosFrom } from "../lib/photos.ts";
+
+/**
+ * The cats, crafts and singing come from `npm run photos:import`, with their captions in photos.ts.
+ * To add another photograph, see docs/gallery.md. A category without photographs is not shown.
+ */
+function photo(
+  name: string,
+  width: number,
+  height: number,
+  caption: string,
+  alt: string,
+  position?: string,
+): GalleryPhoto {
+  return { caption, image: { src: `/images/hobbies/${name}.webp`, width, height, alt, position } };
+}
+
+export const hobbies: readonly GalleryCategory[] = [
+  {
+    id: "cats",
+    title: "Thor, Loki & Tasha",
+    description: "Meet my three little coworkers.",
+    photos: photosFrom("cats/tasha-thor-loki", "cats/thor", "cats/loki", "cats/tasha-0"),
+    groups: [
+      { title: "Thor", photos: photosFrom("cats/thor") },
+      { title: "Loki", photos: photosFrom("cats/loki") },
+      { title: "Tasha", photos: photosFrom("cats/tasha-0") },
+    ],
+    memorial: {
+      title: "Always in my heart",
+      description: "Two little lives that will always be part of mine.",
+      photos: photosFrom("cats/trixie", "cats/jackie"),
+    },
+    order: 1,
+    published: true,
+  },
+  {
+    id: "art",
+    title: "Painting & drawing",
+    description: "Sometimes I trade my keyboard for a paintbrush.",
+    photos: [
+      photo(
+        "art/beach-sunset",
+        1800,
+        1350,
+        "Sunset at the shore",
+        "Painting of a pink and gold sunset over waves, with a pier and dark hills",
+      ),
+      photo(
+        "art/flamingos",
+        1350,
+        1800,
+        "Flamingos at dusk",
+        "Painting of two flamingo silhouettes in purple water under pastel clouds",
+      ),
+      photo(
+        "art/sunflower-shoes",
+        1371,
+        1800,
+        "Hand-painted sunflower shoes",
+        "Blue slip-on shoes painted with large yellow sunflowers",
+      ),
+      photo(
+        "art/instant-camera",
+        1350,
+        1800,
+        "A study in one color",
+        "Painting of a blue instant camera, with a row of light to dark blue swatches below",
+      ),
+      photo(
+        "art/complementary-colors",
+        1350,
+        1800,
+        "A study in complementary colors",
+        "Painting of a green measuring cup on a red book, with red to green swatches below",
+      ),
+      photo(
+        "art/donut",
+        1800,
+        1350,
+        "Donut",
+        "Painting of a donut with pink frosting and sprinkles, casting a blue shadow",
+      ),
+      photo(
+        "art/mountain-sunset",
+        1350,
+        1800,
+        "Mountain sunset",
+        "Painting of an orange and yellow sunset behind black mountains, with birds and Arabic script",
+      ),
+      photo(
+        "art/winter-mickey",
+        1097,
+        1305,
+        "A Mickey snowman",
+        "Painting of a snowman with round mouse ears and a red scarf under a starry blue sky",
+      ),
+      photo(
+        "art/suited-animal",
+        1350,
+        1800,
+        "Dressed for the occasion",
+        "Pencil drawing of a long-eared animal wearing glasses, a suit and a tie",
+      ),
+      photo(
+        "art/hunger-games",
+        1350,
+        1800,
+        "Peeta and Katniss",
+        "Pencil drawing of Peeta Mellark and Katniss Everdeen from The Hunger Games",
+      ),
+    ],
+    order: 2,
+    published: true,
+  },
+  {
+    id: "baking",
+    title: "Something sweet",
+    description: "Another place where precision and creativity meet.",
+    photos: [
+      photo(
+        "baking/ube-cupcake",
+        1023,
+        1023,
+        "Ube cupcake for Christmas",
+        "Cupcake with tall swirls of purple frosting in a shiny red wrapper",
+        "50% 30%",
+      ),
+      photo(
+        "baking/wedding-cupcakes",
+        768,
+        768,
+        "Wedding cupcakes",
+        "Vanilla and chocolate cupcakes in white lace wrappers on a wedding table",
+      ),
+      photo(
+        "baking/birthday-cupcakes",
+        1800,
+        1800,
+        "Birthday cupcakes",
+        "Box of six cupcakes with cream, pink and mocha frosting, and heart-shaped toppers",
+      ),
+      photo(
+        "baking/assorted-pandesal",
+        1800,
+        1800,
+        "Assorted pandesal",
+        "Rows of green, purple and golden pandesal, a Filipino bread roll",
+      ),
+      photo(
+        "baking/ube-pandesal",
+        1800,
+        1800,
+        "Ube pandesal",
+        "Purple pandesal rolls dusted with golden breadcrumbs",
+      ),
+      photo(
+        "baking/classic-pandesal",
+        1800,
+        1800,
+        "Classic pandesal",
+        "Pale pandesal rolls coated in breadcrumbs",
+      ),
+      photo(
+        "baking/mango-pandesal",
+        1800,
+        1800,
+        "Mango pandesal",
+        "Yellow pandesal torn open, with mango filling flowing out",
+      ),
+      photo(
+        "baking/buko-pandan-pandesal",
+        1800,
+        1800,
+        "Buko pandan pandesal",
+        "Bright green pandesal pulled apart to show its creamy coconut filling",
+      ),
+      photo(
+        "baking/brazo-de-mercedes",
+        1800,
+        1800,
+        "Brazo de Mercedes",
+        "Slice of rolled meringue with a golden custard center",
+      ),
+    ],
+    order: 3,
+    published: true,
+  },
+  {
+    id: "mixology",
+    title: "Behind the bar",
+    description: "A little experimentation with flavors, colors and presentation.",
+    photos: [
+      photo(
+        "mixology/cranberry-malibu-bay-breeze",
+        1284,
+        1712,
+        "Cranberry Malibu bay breeze",
+        "Pink cocktail in a round glass, topped with cranberries and a sprig of rosemary",
+        "50% 42%",
+      ),
+      photo(
+        "mixology/hurricane",
+        1350,
+        1800,
+        "Hurricane",
+        "Green, yellow and orange layered cocktail with an orange slice and a cherry",
+      ),
+      photo(
+        "mixology/tequila-sunrise",
+        1350,
+        1800,
+        "Tequila sunrise",
+        "Amber cocktail fading to deep red, with an orange slice and a cherry",
+      ),
+      photo(
+        "mixology/strawberry-mojito",
+        1350,
+        1800,
+        "Strawberry mojito",
+        "Tall iced cocktail with crushed strawberries and a strawberry on the rim",
+      ),
+      photo(
+        "mixology/cosmopolitan",
+        1350,
+        1800,
+        "Cosmopolitan",
+        "Bright red cocktail in a stemmed glass with a lime wheel",
+      ),
+      photo(
+        "mixology/mangonada-margarita",
+        1350,
+        1800,
+        "Mangonada margarita",
+        "Swirled mango and red chili margarita with a spiced rim",
+      ),
+      photo(
+        "mixology/old-fashioned",
+        1350,
+        1800,
+        "Old fashioned",
+        "Short glass of whiskey over ice with a twist of orange peel",
+      ),
+      photo(
+        "mixology/frozen-strawberry-margarita",
+        1013,
+        1800,
+        "Frozen strawberry margarita",
+        "Two frozen red margaritas with spiced rims and strawberries",
+      ),
+      photo(
+        "mixology/espresso-martini",
+        1284,
+        1712,
+        "Espresso martini",
+        "Two foamy espresso martinis from above, each with three coffee beans",
+      ),
+      photo(
+        "mixology/dirty-martini",
+        1284,
+        1712,
+        "Dirty martini",
+        "Pale cocktail in a martini glass with three olives on a pick",
+      ),
+      photo(
+        "mixology/apple-cider-toddy",
+        1284,
+        1712,
+        "Apple cider toddy",
+        "Warm amber drink in a glass mug with a slice of lemon and cloves",
+      ),
+    ],
+    order: 4,
+    published: true,
+  },
+  // Hidden until there are photographs for them. See docs/future-enhancements.md.
+  {
+    id: "music",
+    title: "Making music",
+    description:
+      "Music has always been another way for me to express myself, whether I’m singing, exploring sounds or building my own interactive mixer.",
+    photos: [
+      photo(
+        "music/interactive-mixer",
+        1728,
+        921,
+        "The interactive mixer on this page",
+        "A rose-gold DJ console with two vinyl records and a glowing pink flower on its screen",
+      ),
+      ...photosFrom("music/"),
+    ],
+    link: { label: "Play the mixer", href: "/#music" },
+    order: 5,
+    published: false,
+  },
+  {
+    id: "handmade",
+    title: "Paper & petals",
+    description:
+      "I love turning simple materials into something personal, from handmade stationery to little gifts.",
+    photos: photosFrom("handmade/"),
+    order: 6,
+    published: false,
+  },
+];

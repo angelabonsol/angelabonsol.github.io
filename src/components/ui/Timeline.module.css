@@ -1,0 +1,46 @@
+.timeline {
+  border-left: 1px solid var(--color-rose);
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  padding: 0 0 2rem 1.75rem;
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: -0.28125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-rose);
+}
+
+.title {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+}
+
+.role {
+  font-weight: 500;
+}
+
+.description {
+  max-width: 40rem;
+  margin-top: 0.5rem;
+}
+
+.photos {
+  margin-top: 1rem;
+}

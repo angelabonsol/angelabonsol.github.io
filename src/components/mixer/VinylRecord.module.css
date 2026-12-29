@@ -1,0 +1,110 @@
+.platter {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 3.6%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(rgb(92 60 38 / 34%) 0deg 1.2deg, transparent 1.2deg 3deg),
+    conic-gradient(
+      from 315deg,
+      #fff2e0,
+      #e3bd9a 12%,
+      var(--mixer-gold) 24%,
+      #8c6646 44%,
+      #c08f7c 56%,
+      var(--mixer-rose-gold) 68%,
+      #f0cfae 84%,
+      #fff2e0
+    );
+  box-shadow:
+    0 0 0 1px rgb(110 78 54 / 45%),
+    0 0 0 clamp(2px, 0.5cqi, 5px) rgb(255 252 248 / 60%),
+    0 0 0 clamp(3px, 0.6cqi, 6px) rgb(130 96 72 / 28%),
+    4px 12px 22px rgb(84 56 40 / 45%),
+    inset 1px 2px 2px rgb(255 255 255 / 80%);
+}
+
+.well {
+  position: relative;
+  /* Not `height: 100%`: Safari would then add the platter's padding twice and draw an oval. */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0a090a;
+  box-shadow: 0 0 0 2px rgb(60 38 26 / 60%);
+  cursor: grab;
+  user-select: none;
+  /* A finger on the record turns it. Everywhere around it still scrolls the page. */
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.well[data-grabbed="true"] {
+  cursor: grabbing;
+}
+
+/* The shadow under a fingertip resting on the vinyl. */
+.contact {
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at var(--hand-x, 50%) var(--hand-y, 50%),
+    rgb(0 0 0 / 70%),
+    rgb(0 0 0 / 28%) 14%,
+    transparent 30%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease-out;
+}
+
+.well[data-grabbed="true"] .contact {
+  opacity: 1;
+}
+
+.label {
+  position: relative;
+  width: 37%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 60%),
+    0 0 6px rgb(0 0 0 / 80%);
+}
+
+.paper {
+  fill: var(--label-color);
+}
+
+.ring {
+  fill: none;
+  stroke: rgb(90 36 56 / 45%);
+  stroke-width: 0.7;
+}
+
+.track,
+.letter {
+  fill: #54202f;
+  text-anchor: middle;
+}
+
+.track {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.letter {
+  font-family: var(--font-heading-italic);
+  font-size: 20px;
+  font-style: italic;
+}
+
+.platter[data-deck="a"] {
+  --label-color: var(--mixer-pink);
+}
+
+.platter[data-deck="b"] {
+  --label-color: var(--mixer-lavender);
+}

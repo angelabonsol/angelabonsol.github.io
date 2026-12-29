@@ -1,0 +1,26 @@
+.footer {
+  background: var(--color-blush);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  border-top: var(--divider);
+  font-size: 0.9375rem;
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: var(--target-min);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top:hover {
+  color: var(--color-rose);
+}

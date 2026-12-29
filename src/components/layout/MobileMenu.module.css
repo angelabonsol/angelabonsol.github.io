@@ -1,0 +1,116 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  /* Aligns the icon, not its larger tap area, with the page margin. */
+  margin-right: -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.icon,
+.icon::before,
+.icon::after {
+  width: 1.5rem;
+  height: 2px;
+  background: currentColor;
+  transition:
+    transform var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.icon {
+  position: relative;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.icon::before {
+  transform: translateY(-7px);
+}
+
+.icon::after {
+  transform: translateY(7px);
+}
+
+.toggle[aria-expanded="true"] .icon {
+  background: transparent;
+}
+
+.toggle[aria-expanded="true"] .icon::before {
+  background: var(--color-ink);
+  transform: rotate(45deg);
+}
+
+.toggle[aria-expanded="true"] .icon::after {
+  background: var(--color-ink);
+  transform: rotate(-45deg);
+}
+
+/* Animating a grid row from 0fr to 1fr opens the panel to its natural height. */
+.panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  background: var(--color-blush);
+  transition:
+    grid-template-rows 320ms var(--ease),
+    visibility 320ms;
+}
+
+.panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.clip {
+  min-height: 0;
+  max-height: calc(100svh - var(--nav-height));
+  overflow: hidden auto;
+}
+
+.list {
+  padding: 0 var(--page-gutter) 1.25rem;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 3.5rem;
+  border-top: var(--divider);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.link[aria-current] {
+  color: var(--color-rose);
+}
+
+.link[aria-current] span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+.link:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (min-width: 768px) {
+  .root {
+    display: none;
+  }
+}

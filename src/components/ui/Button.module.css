@@ -1,0 +1,54 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--target-min);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  max-width: 100%;
+  transition:
+    color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.solid {
+  min-height: 3.25rem;
+  padding-inline: 1.625rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.solid:hover {
+  background: var(--color-rose);
+}
+
+.text {
+  line-height: 1.6;
+  white-space: normal;
+}
+
+.text .caption {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+.text:hover {
+  color: var(--color-rose);
+}
+
+.arrow {
+  flex: none;
+  transition: transform var(--duration) var(--ease);
+}
+
+.button:hover .down {
+  transform: translateY(3px);
+}
+
+.button:hover .up-right {
+  transform: translate(2px, -2px);
+}

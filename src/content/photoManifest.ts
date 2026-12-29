@@ -1,0 +1,32 @@
+import type { PhotoManifest } from "@/types/gallery";
+
+/** Written by `npm run photos:import`. Do not edit it by hand. */
+export const photoManifest: PhotoManifest = {
+  "about/headshot": { width: 1200, height: 1800, source: "c0583ca028876f43" },
+  "about/new-york": { width: 1440, height: 1800, source: "d8da6f8f6b1f7b01" },
+  "cats/jackie-01": { width: 1350, height: 1800, source: "9d2544bbca167a3b" },
+  "cats/loki-01": { width: 1350, height: 1800, source: "d3c34fad3b5a4390" },
+  "cats/loki-02": { width: 1350, height: 1800, source: "25f79d5ccca9dc77" },
+  "cats/tasha-01": { width: 750, height: 1000, source: "efabe7c5c2b5ead7" },
+  "cats/tasha-02": { width: 1350, height: 1800, source: "74584d09ff59677e" },
+  "cats/tasha-thor-loki": { width: 1350, height: 1800, source: "690ee011f9e3442e" },
+  "cats/thor-01": { width: 1350, height: 1800, source: "0d427733ed4a5f6f" },
+  "cats/thor-02": { width: 1350, height: 1800, source: "34854008a4859125" },
+  "cats/trixie-01": { width: 1350, height: 1800, source: "46a92bd0462446a5" },
+  "floramorie/floramorie-website": { width: 1800, height: 1118, source: "ed8f55f2e5a7d13a" },
+  "leadership/hackher413-2019-02": { width: 900, height: 1200, source: "2363d768ec7223dc" },
+  "leadership/hackher413-2019-03": { width: 750, height: 1000, source: "334fb54ac47a022d" },
+  "leadership/pace-wit-eboard-01": { width: 1800, height: 1350, source: "32655ce3d9ad118f" },
+  "leadership/pace-wit-eboard-02": { width: 1800, height: 1417, source: "df7342a4d147765a" },
+  "leadership/peer-mentor-2018-01": { width: 1350, height: 1800, source: "32b88f5502efba87" },
+  "leadership/peer-mentor-2019-01": { width: 1800, height: 1352, source: "e40fa9a26d3f4281" },
+  "leadership/peer-mentor-2019-02": { width: 1800, height: 1350, source: "7f83765285a003d3" },
+  "leadership/scientista-2019-01": { width: 1350, height: 1800, source: "3bb5f00efd1041ac" },
+  "leadership/scientista-2019-02": { width: 1350, height: 1800, source: "e870f48570ed15ba" },
+  "leadership/sunflower-hack-2020": { width: 1350, height: 1800, source: "321db91b118014c5" },
+  "leadership/sunflower-hack-2021": { width: 1507, height: 937, source: "324f30e22dc94c10" },
+  "leadership/sunflower-hack-2021-team": { width: 1800, height: 1183, source: "5f03228c904f4985" },
+  "leadership/women-impact-tech-2023-01": { width: 600, height: 800, source: "01dc8128ce7aa2d9" },
+  "leadership/women-impact-tech-2023-02": { width: 600, height: 800, source: "11f74272411fec03" },
+  "leadership/women-impact-tech-2024-01": { width: 1350, height: 1800, source: "242d22eb3de7a845" },
+};

@@ -1,0 +1,96 @@
+.list {
+  position: relative;
+  display: flex;
+  gap: 1.75rem;
+  /* Reaches the edges of a phone, so a topic that is cut off shows there is more. */
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  flex: none;
+  max-width: 80vw;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--duration) var(--ease);
+}
+
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--color-rose);
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--color-rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease);
+}
+
+.tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Inside, because the scrolling list would cut off an outline around it. */
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.panel {
+  padding-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .list {
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .tab {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    justify-content: flex-end;
+    max-width: none;
+    padding-block: 0.5rem 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .list {
+    scroll-behavior: smooth;
+  }
+}

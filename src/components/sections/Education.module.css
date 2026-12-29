@@ -1,0 +1,44 @@
+.entry {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 1.75rem;
+  border-top: var(--divider);
+}
+
+.entry:last-child {
+  border-bottom: var(--divider);
+}
+
+.degree {
+  font-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.year {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.honors {
+  color: var(--color-rose);
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    padding-block: 2.25rem;
+  }
+
+  .year {
+    font-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.5rem);
+  }
+}

@@ -1,0 +1,66 @@
+# Builds the website and publishes it on GitHub Pages. See docs/deployment.md.
+name: Deploy website
+
+on:
+  push:
+    branches: [master]
+  # Adds a "Run workflow" button on the Actions page.
+  workflow_dispatch:
+
+# Each job asks for only what it needs.
+permissions: {}
+
+# One deployment at a time. A running one always finishes; only the newest waits.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Check the most important files
+        run: |
+          for file in index.html 404.html sitemap.xml robots.txt CNAME \
+            about.html projects.html hobbies.html contact.html resume.html \
+            documents/BonsolResume.pdf worklets/scratch-processor.js images/social-preview.png; do
+            test -s "out/$file" || { echo "::error::out/$file is missing or empty"; exit 1; }
+          done
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    name: Publish
+    needs: build
+    # Starting it by hand from another branch only checks and builds.
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

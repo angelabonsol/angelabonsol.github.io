@@ -1,0 +1,102 @@
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.lightbox[open] {
+  animation: appear 250ms var(--ease);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The page behind stays where it is. */
+:global(html):has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.layout {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem var(--page-gutter) max(1rem, env(safe-area-inset-bottom));
+}
+
+.track {
+  position: relative;
+  display: flex;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track > li {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.caption {
+  display: grid;
+  gap: 0.125rem;
+  flex: 1;
+  font-family: var(--font-heading-italic);
+  font-size: 1.125rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.note {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-style: normal;
+}
+
+.position {
+  flex: none;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Short screens, such as a phone on its side, give the space to the photo. */
+@media (max-height: 34rem) {
+  .footer > ul {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}

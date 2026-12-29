@@ -1,0 +1,27 @@
+.controls {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: color var(--duration) var(--ease);
+}
+
+.controls button:hover {
+  color: var(--color-rose);
+}
+
+.controls button[aria-disabled="true"] {
+  color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  cursor: default;
+}
