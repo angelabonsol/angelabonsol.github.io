@@ -1,0 +1,84 @@
+# Decisions
+
+## 1. Static export
+
+GitHub Pages only serves files, so `output: "export"` renders everything at build time.
+The cost is losing features that need a server: server actions, `next.config` redirects
+and on-demand image optimization. The portfolio needs none of these.
+
+## 2. Server Components by default
+
+Components run at build time and send no component JavaScript unless marked `"use client"`.
+Use that directive only for browser APIs, state or events, and as low in the tree as
+possible. The DJ console will need it; the Education section will not.
+
+## 3. Content separate from presentation
+
+Facts live in typed files under `src/content/`. A missing or misspelled field fails the
+build, and wording can change without touching layout code.
+
+## 4. CSS Modules and custom properties
+
+Modules scope class names to a component. Tokens hold shared values. Neither needs an extra
+dependency or runtime JavaScript.
+
+Contrast ratios (WCAG AA needs 4.5 for normal text):
+
+| Pair | Ratio | Use |
+| --- | --- | --- |
+| Rose on white | 6.24 | Text and accents |
+| Rose on blush | 5.04 | Text and accents |
+| Ink on blush | 15.04 | Text |
+| Gold on white | 2.90 | Decoration only |
+
+## 5. Fonts
+
+`next/font` downloads Playfair Display and DM Sans at build time and serves them from this
+site, so visitors make no requests to Google. Technical labels use the system monospace stack.
+
+## 6. Dependency versions
+
+TypeScript 6.0 and ESLint 9 are used instead of the newer 7.x and 10.x because
+`typescript-eslint` requires TypeScript below 6.1, and several plugins inside
+`eslint-config-next` do not yet support ESLint 10. ESLint 9 is no longer supported upstream,
+but it is a development tool and never ships to visitors. Upgrade when `eslint-config-next`
+allows it.
+
+## 7. Asset paths and photo metadata
+
+`public/images/` and `public/documents/` keep the legacy URLs. Ten photos contained GPS
+coordinates; those fields are blanked in the `public/` copies. Image data is unchanged.
+The root originals still contain the coordinates.
+
+## 8. Features not carried over
+
+- The contact form (`submit.form` and 100forms.com scripts), Iconify and the Font Awesome CDN.
+- The phone number, Facebook and Instagram links, unless Angela approves them.
+
+## 9. Sticky navigation, scrolling wordmark
+
+The whole header is `position: sticky` with a negative `top` equal to the wordmark's height.
+It scrolls until the wordmark is out of view, then the navigation bar sticks. This needs no
+scroll listener. The heights are tokens because `scroll-padding-top` depends on them too.
+
+## 10. Active section
+
+`useActiveSection` reads the scroll position through `useSyncExternalStore`. React re-renders
+only when the active section changes. At the bottom of the page the last section is always
+active, even if it is too short to reach the top of the screen.
+
+## 11. Mobile menu is a disclosure, not a dialog
+
+The menu is a button with `aria-expanded` and a panel. It covers only part of the page, so
+focus is not trapped; the menu closes when focus moves out. The closed panel uses
+`visibility: hidden`, which also removes its links from the tab order.
+
+## 12. Heading sized by its column
+
+The hero heading uses `cqi` units (a percentage of its column's width) inside `clamp()`. The
+line breaks therefore hold at every width, which viewport units could not guarantee.
+
+## 13. Headshot format
+
+`BonsolHeadshot.webp` is the same photo as `BonsolHeadshot.png` at 52 KB instead of 459 KB.
+Static export does not compress images, so it was converted once. The PNG is kept.

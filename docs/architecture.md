@@ -1,0 +1,58 @@
+# Architecture
+
+Angela Bonsol's portfolio is a Next.js App Router site, exported to static files and
+hosted on GitHub Pages at angelabonsol.com. There is no server or database.
+
+## How a page is produced
+
+1. Typed content in `src/content/` is imported by Server Components in `src/app/`.
+2. `npm run build` renders every route to HTML in `out/`, and copies `public/` in unchanged.
+3. GitHub Pages serves `out/`. The browser hydrates only the Client Components.
+
+## Directories
+
+| Path | Purpose |
+| --- | --- |
+| `src/app/` | Routes, root layout, metadata and global CSS |
+| `src/components/layout/` | Navigation and footer |
+| `src/components/sections/` | Homepage sections |
+| `src/components/ui/` | Small reusable pieces |
+| `src/components/mixer/` | DJ console |
+| `src/content/` | Portfolio facts, with no markup |
+| `src/types/` | Types for that content |
+| `src/hooks/`, `src/lib/` | Shared React hooks and plain functions |
+| `src/styles/tokens.css` | Colors, type, spacing and motion values |
+| `public/` | Files served as-is, plus `CNAME` and `.nojekyll` |
+
+### Header and hero components
+
+| Component | Runs in the browser | Role |
+| --- | --- | --- |
+| `layout/Header` | No | Wordmark, skip link and sticky positioning |
+| `layout/Navigation` | Yes | Tracks the active section; renders both menus |
+| `layout/MobileMenu` | Yes | Open state, Escape and outside clicks |
+| `layout/NavLinks` | Yes, through its parents | The link list both menus share |
+| `sections/Hero` | No | Hero content and layout |
+| `ui/Button`, `ui/Container`, `ui/SectionHeading`, `ui/Arrow` | No | Shared pieces |
+
+`src/content/sections.ts` defines the sections, their page order and their navigation order.
+There is one breakpoint, 768px: base styles are mobile, and `min-width: 768px` adds desktop.
+
+Component styles live beside each component in a `.module.css` file and use the tokens.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the exact locked dependencies |
+| `npm run dev` | Development server at http://localhost:3000 |
+| `npm run typecheck` | Generate route types, then check TypeScript |
+| `npm run lint` | ESLint; warnings fail |
+| `npm run build` | Production export into `out/` |
+| `npx serve out` | Preview the export (`next start` does not support static export) |
+
+## Legacy files
+
+The `.html` pages, `style.css`, `images/`, `documents/` and `CNAME` at the repository root
+are the current production site. They stay until the new site is live and verified.
+`public/` holds the copies used by Next.js.

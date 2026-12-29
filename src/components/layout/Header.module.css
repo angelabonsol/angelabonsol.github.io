@@ -1,0 +1,55 @@
+.header {
+  position: sticky;
+  /* A negative offset lets the wordmark row scroll away before the header sticks. */
+  top: calc(-1 * var(--wordmark-height));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding-inline: var(--page-gutter);
+  background: var(--color-blush);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--color-rose);
+  font-family: var(--font-heading);
+  font-size: var(--text-wordmark);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  bottom: 0;
+  left: var(--page-gutter);
+  z-index: 1;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .header {
+    display: block;
+    height: auto;
+    padding-inline: 0;
+    background: var(--color-paper);
+  }
+
+  .brand {
+    display: grid;
+    place-items: center;
+    height: var(--wordmark-height);
+  }
+}

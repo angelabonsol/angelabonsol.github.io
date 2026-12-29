@@ -1,0 +1,8 @@
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 70svh;
+  padding-block: var(--section-space);
+  border-bottom: var(--divider);
+}

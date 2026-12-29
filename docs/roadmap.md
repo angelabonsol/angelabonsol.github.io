@@ -1,0 +1,54 @@
+# Roadmap
+
+- [x] 01 Repository migration and foundation (portfolio.css still to be supplied)
+- [x] 02 Design system, navigation and hero (built from the written spec; mockup comparison pending)
+- [ ] 03 My Journey, About Me and Education
+- [ ] 04 Interactive DJ console and mathematics
+- [ ] 05 Personal gallery and contact
+- [ ] 06 Accessibility, testing and deployment
+
+## Legacy URLs
+
+GitHub Pages serves each legacy page with and without `.html`. A Next route at
+`src/app/resume/page.tsx` exports `resume.html`, so it covers both forms.
+
+| Legacy URL | Plan |
+| --- | --- |
+| `/`, `/index.html` | New homepage |
+| `/about` | Redirect to the About section |
+| `/projects` | Redirect to the Journey section |
+| `/hobbies` | Redirect to the Off the Clock section |
+| `/resume` | Redirect to the résumé PDF, or keep a page |
+| `/contact` | Redirect to the Contact section |
+| `/images/*`, `/documents/*` | Unchanged |
+| `/style.css` | Retire |
+
+GitHub Pages cannot send custom HTTP redirects, so these will be small static pages that
+forward the visitor. Add each one with its target section; all must exist before launch.
+
+## Launch (milestone 06)
+
+Pages currently publishes the root of `master`. Merging alone therefore keeps the legacy site
+live, because its files are still at the root.
+
+1. Add a GitHub Actions workflow that installs, checks, builds and uploads `out/`.
+2. Merge to `master`.
+3. In Settings, Pages, change the source to GitHub Actions and confirm the custom domain.
+4. Run the workflow, then verify the domain, HTTPS and every legacy URL.
+5. Remove the legacy root files in a later commit.
+
+To roll back, switch the source back to the `master` branch while those files remain.
+
+## Temporary pieces
+
+`SectionPlaceholder` holds the `#music`, `#journey`, `#about` and `#contact` anchors. Replace
+each one with its real section, keeping the `id`, and delete the component after the last.
+
+## Assets needed
+
+- A larger headshot. The current file is 554 x 487 px, which looks soft on high-density screens.
+- An updated `BonsolResume.pdf`. The `.docx` is newer.
+
+## Before the gallery ships
+
+Resize the photos. The legacy set is about 50 MB, and static export does not optimize images.
