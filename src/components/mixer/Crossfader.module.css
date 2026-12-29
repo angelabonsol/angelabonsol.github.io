@@ -1,0 +1,136 @@
+.crossfader {
+  display: grid;
+  gap: 0.375rem;
+  width: 100%;
+}
+
+.scale {
+  position: relative;
+  height: 1rem;
+}
+
+.letter {
+  position: absolute;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.letter:first-child {
+  left: 0.125rem;
+}
+
+.letter:last-child {
+  right: 0.125rem;
+}
+
+/* Inset by half a handle, so each mark lines up with the handle's center. */
+.ticks {
+  position: absolute;
+  left: calc(var(--handle-width) / 2);
+  width: calc(100% - var(--handle-width));
+  max-width: none;
+  height: 1rem;
+  overflow: visible;
+  stroke: #7d5b43;
+  stroke-width: 1;
+}
+
+.center {
+  stroke: var(--color-rose);
+  stroke-width: 2;
+}
+
+.slider {
+  position: relative;
+  height: var(--handle-height);
+}
+
+.track {
+  position: absolute;
+  inset: calc(50% - 0.5625rem) 0 auto;
+  height: 1.125rem;
+  border-radius: 1rem;
+  background: linear-gradient(#0c0a0c, #2e272c 60%, #3a3137);
+  box-shadow:
+    inset 0 3px 5px rgb(0 0 0 / 85%),
+    0 1px 0 rgb(255 255 255 / 85%),
+    0 0 0 2px var(--mixer-gold),
+    0 0 0 3px rgb(110 78 54 / 40%);
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1px) 0.75rem auto;
+  height: 2px;
+  border-radius: 1px;
+  background: #000;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: grab;
+  /* Vertical swipes still scroll the page. */
+  touch-action: pan-y;
+}
+
+.input:active {
+  cursor: grabbing;
+}
+
+.input::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--handle-width);
+  height: var(--handle-height);
+}
+
+.input::-moz-range-thumb {
+  width: var(--handle-width);
+  height: var(--handle-height);
+  border: 0;
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  left: calc(var(--value) * (100% - var(--handle-width)));
+  width: var(--handle-width);
+  height: var(--handle-height);
+  border: 1px solid rgb(190 92 124 / 60%);
+  border-radius: 0.5rem;
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 1.5px),
+      #fff 0 calc(50% + 0.5px),
+      rgb(160 60 96 / 60%) 0 calc(50% + 1.5px),
+      transparent 0
+    ),
+    linear-gradient(155deg, rgb(255 255 255 / 85%), rgb(255 255 255 / 0%) 42%),
+    linear-gradient(90deg, #f7b7c9, #ffd7e3 30%, #ffc6d7 65%, #e88aa8);
+  box-shadow:
+    2px 8px 12px rgb(84 40 52 / 45%),
+    0 2px 3px rgb(84 40 52 / 40%),
+    inset 1px 1px 1px rgb(255 255 255 / 95%),
+    inset -1px -3px 5px rgb(196 84 122 / 45%);
+  pointer-events: none;
+}
+
+.input:focus-visible + .handle {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+}

@@ -4,6 +4,8 @@
 - [x] 02 Design system, navigation and hero (built from the written spec; mockup comparison pending)
 - [x] 03 My Journey, About Me and Education (photos and mockup comparison pending)
 - [ ] 04 Interactive DJ console and mathematics
+  - [x] 04A Interface, controls and flower (mockup comparison pending)
+  - [ ] 04B Audio engine
 - [ ] 05 Personal gallery and contact
 - [ ] 06 Accessibility, testing and deployment
 
@@ -41,8 +43,19 @@ To roll back, switch the source back to the `master` branch while those files re
 
 ## Temporary pieces
 
-`SectionPlaceholder` holds the `#music` and `#contact` anchors. Replace
-each one with its real section, keeping the `id`, and delete the component after the last.
+`SectionPlaceholder` holds the `#contact` anchor. Replace it with the real section, keeping the
+`id`, and delete the component.
+
+## Phase 04B: audio
+
+1. Write a Web Audio class that implements `MixerEngine` (`src/types/mixer.ts`).
+2. Create it on the first click, because browsers block audio before one, and pass it to
+   `useMixerControls`.
+3. Start both loops on one shared clock so they stay in time at 96 BPM.
+4. Crossfade with equal power: gain A = cos(x × π/2), gain B = sin(x × π/2).
+5. Feed an `AnalyserNode` level into the `energy` argument of `flowerLayers`.
+6. Decide how the page should behave when a deck plays while Sound is off.
+7. Use loops and samples that are original or licensed for a public website.
 
 ## Assets needed
 

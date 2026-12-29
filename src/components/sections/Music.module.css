@@ -1,0 +1,31 @@
+.music {
+  --section-gap: 1.25rem;
+}
+
+.topics {
+  display: grid;
+  gap: 2.5rem var(--column-gap);
+  padding-block: 1.5rem 1rem;
+}
+
+.topic {
+  display: grid;
+  align-content: start;
+  gap: 0.875rem;
+}
+
+.topicTitle {
+  font-size: 1.5rem;
+}
+
+.formulas {
+  color: var(--color-rose);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

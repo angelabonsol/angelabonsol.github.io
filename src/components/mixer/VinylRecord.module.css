@@ -1,0 +1,163 @@
+.platter {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 3.6%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(rgb(92 60 38 / 34%) 0deg 1.2deg, transparent 1.2deg 3deg),
+    conic-gradient(
+      from 315deg,
+      #fff2e0,
+      #e3bd9a 12%,
+      var(--mixer-gold) 24%,
+      #8c6646 44%,
+      #c08f7c 56%,
+      var(--mixer-rose-gold) 68%,
+      #f0cfae 84%,
+      #fff2e0
+    );
+  box-shadow:
+    0 0 0 1px rgb(110 78 54 / 45%),
+    0 0 0 clamp(2px, 0.5cqi, 5px) rgb(255 252 248 / 60%),
+    0 0 0 clamp(3px, 0.6cqi, 6px) rgb(130 96 72 / 28%),
+    4px 12px 22px rgb(84 56 40 / 45%),
+    inset 1px 2px 2px rgb(255 255 255 / 80%);
+}
+
+.well {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0a090a;
+  box-shadow: 0 0 0 2px rgb(60 38 26 / 60%);
+}
+
+.record {
+  position: absolute;
+  inset: 1%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    /* Smooth gaps between songs, then the edge and the run-out by the label. */
+    radial-gradient(
+      closest-side,
+      #100e10 0 40%,
+      transparent 40.5% 57%,
+      rgb(4 3 4 / 80%) 57.3% 58.3%,
+      transparent 58.6% 75%,
+      rgb(4 3 4 / 80%) 75.3% 76.3%,
+      transparent 76.6% 95%,
+      #0c0a0c 95.5%
+    ),
+    repeating-radial-gradient(
+      closest-side,
+      #0f0d0f 0 calc(var(--groove) * 0.5),
+      #2b272b calc(var(--groove) * 0.73),
+      #0f0d0f var(--groove)
+    ),
+    var(--mixer-vinyl);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 12%),
+    inset 0 0 12px rgb(0 0 0 / 90%);
+  will-change: transform;
+}
+
+/* Slight unevenness in the pressing, which is what makes the spin visible. */
+.record::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    rgb(255 255 255 / 4%),
+    transparent 15% 38%,
+    rgb(255 255 255 / 5%) 47%,
+    transparent 60% 80%,
+    rgb(255 255 255 / 4%)
+  );
+}
+
+.label {
+  position: relative;
+  width: 37%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 60%),
+    0 0 6px rgb(0 0 0 / 80%);
+}
+
+.paper {
+  fill: var(--label-color);
+}
+
+.ring {
+  fill: none;
+  stroke: rgb(90 36 56 / 45%);
+  stroke-width: 0.7;
+}
+
+.track,
+.letter {
+  fill: #54202f;
+  text-anchor: middle;
+}
+
+.track {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.letter {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-style: italic;
+}
+
+.platter[data-deck="a"] {
+  --label-color: var(--mixer-pink);
+}
+
+.platter[data-deck="b"] {
+  --label-color: var(--mixer-lavender);
+}
+
+/* Light fans out from the center along the grooves, brightest at the upper left. */
+.light {
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 22%, rgb(255 255 255 / 14%), transparent 45%),
+    conic-gradient(
+      transparent 6%,
+      rgb(255 226 214 / 10%) 11%,
+      transparent 17% 33%,
+      rgb(255 255 255 / 20%) 39%,
+      transparent 46% 58%,
+      rgb(255 226 214 / 8%) 63%,
+      transparent 69% 81%,
+      rgb(255 255 255 / 42%) 88.5%,
+      transparent 95%
+    );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.spindle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5.5%;
+  height: 5.5%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff, #e6cdb4 32%, #a37e5c 72%, #6d4e36);
+  box-shadow:
+    0 0 0 1.5px rgb(66 40 28 / 55%),
+    2px 4px 5px rgb(0 0 0 / 55%);
+  transform: translate(-50%, -50%);
+}

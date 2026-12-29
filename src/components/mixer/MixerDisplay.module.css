@@ -1,0 +1,84 @@
+.frame {
+  width: 100%;
+  height: 100%;
+  padding: clamp(5px, 1.1cqi, 11px);
+  border-radius: clamp(14px, 2.4cqi, 26px);
+  background: linear-gradient(
+    145deg,
+    #fff0de,
+    var(--mixer-rose-gold) 22%,
+    #a97a66 48%,
+    var(--mixer-gold) 70%,
+    #f3dcc2
+  );
+  box-shadow:
+    0 0 0 1px rgb(110 78 54 / 40%),
+    2px 5px 10px rgb(84 56 40 / 35%),
+    inset 1px 1px 1px rgb(255 255 255 / 85%),
+    inset -1px -1px 2px rgb(92 58 40 / 45%);
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.6cqi, 17px);
+  background:
+    repeating-linear-gradient(rgb(255 133 179 / 7%) 0 1px, transparent 1px 1.25rem) center,
+    repeating-linear-gradient(90deg, rgb(255 133 179 / 7%) 0 1px, transparent 1px 1.25rem) center,
+    radial-gradient(circle, #3a2431, var(--mixer-screen) 55%, #141013);
+  box-shadow: 0 0 0 2px rgb(40 24 20 / 75%);
+  color: var(--mixer-glow);
+  font-family: var(--font-mono);
+  font-size: clamp(0.625rem, 1.15cqi, 0.8125rem);
+  line-height: 1;
+}
+
+.plot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgb(255 133 179 / 16%);
+  stroke-width: 0.3;
+}
+
+.marks {
+  stroke: rgb(255 133 179 / 50%);
+}
+
+.bpm,
+.k,
+.formula {
+  position: absolute;
+}
+
+.bpm {
+  top: 0.9em;
+  left: 1em;
+}
+
+.k {
+  top: 0.9em;
+  right: 1em;
+  opacity: 0.75;
+}
+
+.formula {
+  display: var(--formula-display);
+  bottom: 0.9em;
+  left: 1em;
+  opacity: 0.75;
+}
+
+/* The inner shadow and glare sit above the drawing, like glass. */
+.glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(148deg, rgb(255 255 255 / 11%), rgb(255 255 255 / 2%) 30%, transparent 31%);
+  box-shadow: inset 0 4px 14px 2px rgb(0 0 0 / 75%);
+  pointer-events: none;
+}

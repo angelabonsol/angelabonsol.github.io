@@ -50,6 +50,22 @@ There is one breakpoint, 768px: base styles are mobile, and `min-width: 768px` a
 | `ui/ExperienceItem`, `ui/ProjectShowcase`, `ui/Timeline` | No | Data-driven lists |
 | `ui/PhotoGallery`, `ui/PressList`, `ui/TechList` | No | Data-driven lists |
 
+### DJ console
+
+| Part | Role |
+| --- | --- |
+| `types/mixer.ts` | State types, and the `MixerEngine` interface that audio will implement |
+| `lib/mixer/constants.ts` | Tempo, deck names, starting values and tuning numbers |
+| `lib/mixer/math.ts` | Rose curve, flower layers and knob angle, with no React or browser code |
+| `hooks/useMixerControls` | The only owner of console state |
+| `hooks/usePlatterSpin` | Turns a record without re-rendering React |
+| `mixer/DJConsole`, `mixer/Deck` | Connect state to controls and place them on the grid |
+| `mixer/VinylRecord`, `RotaryKnob`, `PerformancePad`, `PlayButton`, `Crossfader` | Controls |
+| `mixer/MixerDisplay`, `mixer/FlowerVisualizer` | The screen, and the Canvas drawing on it |
+
+Controls take a value and a callback and know nothing about audio. A user action goes to
+`useMixerControls`, which updates the state and calls the engine if there is one.
+
 ### Editing content
 
 | To change | Edit |
@@ -61,6 +77,7 @@ There is one breakpoint, 768px: base styles are mobile, and `min-width: 768px` a
 | Category names and subtitles | `src/content/journey.ts` |
 | About text and photo | `src/content/about.ts` |
 | Degrees | `src/content/education.ts` |
+| Console introduction and math text | `src/content/music.ts` |
 
 Component styles live beside each component in a `.module.css` file and use the tokens.
 

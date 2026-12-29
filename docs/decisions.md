@@ -106,3 +106,31 @@ Angela's brief comes first, then the résumé, the original site, floramorie.com
 pages. Two games have no published description, so none is shown. Game previews are the cover
 images from their itch.io pages, resized and stored here. They replace the itch.io iframes, so
 visitors load nothing from itch.io until they follow a link.
+
+## 18. One console, two layouts
+
+Both layouts use the same elements on one CSS grid. `Deck` uses `display: contents`, so its parts
+sit directly on that grid and a container query can move them. Nothing is rendered twice, so
+resizing cannot reset or duplicate a control. The query measures the console, not the screen.
+
+## 19. Drawn hardware over native inputs
+
+The knobs and crossfader are real range inputs, made transparent, with drawn hardware beneath.
+The browser supplies arrow keys, Home, End and screen reader support.
+
+## 20. Dragging and scrolling on touch screens
+
+Vertical swipes always scroll the page, even when they start on a control. Knobs and the
+crossfader therefore respond to sideways movement on touch. A mouse can also drag a knob up and
+down. Pads play on press with a mouse and on release with touch, so a scroll cannot set one off.
+
+## 21. Animation outside React
+
+Records turn through the Web Animations API. Its `currentTime` is the record's position, so
+scratching can set it and audio can follow it. The flower is one precomputed path that Canvas
+draws 18 times per frame, and only while it is on screen. With reduced motion, neither moves.
+
+## 22. Console materials
+
+Metal, vinyl and pads are CSS gradients and shadows, lit from the upper left. There are no
+images. This is the one place where the site's no-gradients rule does not apply.

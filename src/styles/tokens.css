@@ -10,6 +10,17 @@
   /* Decorative only: gold on white is too low-contrast for text. */
   --color-gold: #b99068;
 
+  /* DJ console materials */
+  --mixer-ivory: #f5efea;
+  --mixer-champagne: #e9d7c5;
+  --mixer-gold: #c9a47d;
+  --mixer-rose-gold: #d9a39c;
+  --mixer-pink: #f3a6bc;
+  --mixer-lavender: #dab8d7;
+  --mixer-vinyl: #171517;
+  --mixer-screen: #211c20;
+  --mixer-glow: #ff85b3;
+
   /* Typography (the --font-playfair and --font-dm-sans values come from next/font) */
   --font-heading: var(--font-playfair), Georgia, serif;
   --font-body: var(--font-dm-sans), system-ui, sans-serif;

@@ -1,0 +1,107 @@
+.knob {
+  position: relative;
+  width: var(--control-size);
+  height: var(--control-size);
+  border-radius: 50%;
+  cursor: grab;
+  /* Vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.knob:active {
+  cursor: grabbing;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.knob:has(.input:focus-visible) {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  stroke: #7d5b43;
+  stroke-width: 1.6;
+}
+
+.base,
+.grip,
+.cap,
+.indicator {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.base {
+  inset: 10%;
+  background: linear-gradient(145deg, #9c7a5e, #f6e8d9);
+  box-shadow: inset 1px 2px 4px rgb(70 44 30 / 55%);
+}
+
+/* The ridged edge turns with the value; the shading over it stays put. */
+.grip {
+  inset: 13%;
+  background: repeating-conic-gradient(#7e5d42 0deg 4deg, #dcb993 4deg 9deg);
+  box-shadow: 2px 5px 8px rgb(70 44 30 / 55%);
+}
+
+.grip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgb(255 244 228 / 65%), rgb(80 50 32 / 45%));
+}
+
+.cap {
+  inset: 21%;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 70%), transparent 42%),
+    repeating-radial-gradient(circle, rgb(255 255 255 / 10%) 0 1px, rgb(96 62 38 / 7%) 1px 2px),
+    conic-gradient(
+      from 315deg,
+      #fff0dc,
+      var(--mixer-gold) 14%,
+      #a47d58 30%,
+      #ecd0ae 48%,
+      var(--mixer-gold) 62%,
+      #9b7450 78%,
+      #f5dfc3 94%,
+      #fff0dc
+    );
+  box-shadow:
+    inset 1px 1px 1px rgb(255 255 255 / 85%),
+    inset -1px -1px 2px rgb(88 56 36 / 45%),
+    0 0 2px rgb(70 44 30 / 60%);
+}
+
+.indicator {
+  inset: 21%;
+  transform: rotate(var(--angle));
+}
+
+.indicator::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: max(2px, 7%);
+  height: 38%;
+  border-radius: 2px;
+  background: #2b1d18;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 45%);
+  transform: translateX(-50%);
+}
