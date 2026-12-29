@@ -4,11 +4,30 @@
 
 .introduction {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
   margin-bottom: 1.5rem;
   font-size: var(--text-lead);
+}
+
+/* With enlarged text the switches move below the sentence instead of off the page. */
+.introduction > p {
+  flex: 1 1 8em;
+}
+
+.toggles {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+@container console (min-width: 40rem) {
+  .toggles {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
 }
 
 /* The enclosure: a metal rim around a brushed champagne surface, lit from the upper left. */

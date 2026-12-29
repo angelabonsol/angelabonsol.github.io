@@ -6,11 +6,12 @@ E♭ major. There are no recordings and no audio library.
 ## Signal path
 
 ```
-Deck A: source → start/stop envelope → volume → crossfader ─┐
-Deck B: source → start/stop envelope → volume → crossfader ─┼→ master bus
-Pads:   source → voice gain → pad bus ──────────────────────┘       │
-                                                                    ▼
-          speakers ← analyser ← mute ← master volume ← compressor ←─┘
+Deck A: source → start/stop envelope → live ─┐
+                       scratch voice → hand ─┴→ volume → crossfader ─┐
+Deck B: the same ────────────────────────────────────────────────────┼→ master bus
+Pads:   source → voice gain → pad bus ───────────────────────────────┘      │
+                                                                            ▼
+                 speakers ← analyser ← mute ← master volume ← compressor ←──┘
 ```
 
 ## Files
@@ -20,6 +21,7 @@ Pads:   source → voice gain → pad bus ────────────�
 | `AudioEngine` | Owns the mixer state and the one `AudioContext`; the interface talks only to this |
 | `AudioTransport` | The musical position both decks share |
 | `mixGraph`, `AudioDeck`, `PadPlayer` | The signal path above |
+| `ScratchPlayer` | Sends a record's movements to `public/worklets/scratch-processor.js`. See [dj-console.md](dj-console.md) |
 | `AudioAnalyser` | Signal readings for visuals |
 | `sources` | Which sound each deck and pad plays |
 | `loops`, `pads`, `instruments`, `render` | The synthesizer: the music, the sounds, and rendering to memory |
@@ -39,7 +41,8 @@ a busy page cannot delay it and errors cannot build up.
 
 ## Starting and stopping
 
-- Sounds are rendered as the console nears the screen. This needs no permission and plays nothing.
+- The synthesizer is a separate download. It arrives, and sounds are rendered, once the page has
+  loaded and the console is near the screen. This needs no permission and plays nothing.
 - The `AudioContext` is created by the first play or pad press, as browsers require.
 - A deck is `playing` only after its source has been started. Until then it is `loading`.
 - The first sound turns Sound on. After that, or after any use of the switch, only the switch

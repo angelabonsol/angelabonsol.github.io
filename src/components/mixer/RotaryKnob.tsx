@@ -1,7 +1,8 @@
 "use client";
 
 import { type CSSProperties, type PointerEvent, useRef } from "react";
-import { KNOB_TRAVEL_PX } from "@/lib/mixer/constants";
+import { useDoubleTap } from "@/hooks/useDoubleTap";
+import { DEFAULT_VOLUME, KNOB_TRAVEL_PX } from "@/lib/mixer/constants";
 import { clamp, knobAngle } from "@/lib/mixer/math";
 import styles from "./RotaryKnob.module.css";
 
@@ -16,11 +17,14 @@ const TICKS = Array.from({ length: 11 }, (_, i) => knobAngle(i / 10));
 
 /**
  * The drawn knob handles dragging. A transparent range input on top of it handles the
- * keyboard and assistive technology.
+ * keyboard and assistive technology. Double-tap, or press Delete, to reset.
  */
 export function RotaryKnob({ label, value, onChange }: RotaryKnobProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const drag = useRef<{ x: number; y: number; value: number } | null>(null);
+
+  const reset = () => onChange(DEFAULT_VOLUME);
+  const doubleTap = useDoubleTap(reset);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
@@ -54,6 +58,7 @@ export function RotaryKnob({ label, value, onChange }: RotaryKnobProps) {
     <div
       className={styles.knob}
       style={{ "--angle": `${knobAngle(value)}deg` } as CSSProperties}
+      {...doubleTap}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
@@ -69,7 +74,11 @@ export function RotaryKnob({ label, value, onChange }: RotaryKnobProps) {
         value={value}
         aria-label={label}
         aria-valuetext={`${Math.round(value * 100)}%`}
+        aria-keyshortcuts="Delete"
         onChange={(event) => onChange(event.target.valueAsNumber)}
+        onKeyDown={(event) => {
+          if (event.key === "Delete" || event.key === "Backspace") reset();
+        }}
       />
       <svg className={styles.ticks} viewBox="-50 -50 100 100" aria-hidden="true">
         {TICKS.map((angle) => (

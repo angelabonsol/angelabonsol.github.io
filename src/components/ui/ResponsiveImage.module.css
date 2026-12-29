@@ -1,0 +1,14 @@
+/* The image itself takes part in the layout around it. */
+.picture {
+  display: contents;
+}
+
+.positioned {
+  object-position: var(--position);
+}
+
+@media (min-width: 768px) {
+  .positioned {
+    object-position: var(--wide-position);
+  }
+}

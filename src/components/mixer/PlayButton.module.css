@@ -44,7 +44,13 @@
     inset 2px 3px 6px rgb(110 78 54 / 45%);
 }
 
-.button[data-status="playing"] {
+@media (hover: hover) {
+  .button:hover:not(:active) {
+    filter: brightness(1.03);
+  }
+}
+
+.button[data-status="playing"]:not(:active) {
   box-shadow:
     0 0 0 1px rgb(110 78 54 / 35%),
     0 0 0 4px rgb(243 166 188 / 55%),

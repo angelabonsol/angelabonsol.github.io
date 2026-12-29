@@ -1,4 +1,9 @@
+"use client";
+
 import type { CSSProperties } from "react";
+import { useDoubleTap } from "@/hooks/useDoubleTap";
+import { useRecentChange } from "@/hooks/useRecentChange";
+import { DEFAULT_CROSSFADE } from "@/lib/mixer/constants";
 import styles from "./Crossfader.module.css";
 
 interface CrossfaderProps {
@@ -14,8 +19,15 @@ function describe(value: number) {
   return b === 50 ? "Center" : `Deck A ${100 - b}%, Deck B ${b}%`;
 }
 
-/** A real range input, made transparent, sits over the drawn track and handle. */
+/**
+ * A real range input, made transparent, sits over the drawn track and handle. Double-tap, or
+ * press Delete, to center it.
+ */
 export function Crossfader({ value, onChange }: CrossfaderProps) {
+  const reset = () => onChange(DEFAULT_CROSSFADE);
+  const doubleTap = useDoubleTap(reset);
+  const changing = useRecentChange(value);
+  const b = Math.round(value * 100);
   return (
     <div className={styles.crossfader} style={{ "--value": value } as CSSProperties}>
       <div className={styles.scale} aria-hidden="true">
@@ -33,6 +45,9 @@ export function Crossfader({ value, onChange }: CrossfaderProps) {
           ))}
         </svg>
         <span className={styles.letter}>B</span>
+        <span className={styles.readout} data-visible={changing}>
+          {100 - b}% / {b}%
+        </span>
       </div>
       <div className={styles.slider}>
         <span className={styles.track} />
@@ -45,7 +60,12 @@ export function Crossfader({ value, onChange }: CrossfaderProps) {
           value={value}
           aria-label="Crossfader"
           aria-valuetext={describe(value)}
+          aria-keyshortcuts="Delete"
+          {...doubleTap}
           onChange={(event) => onChange(event.target.valueAsNumber)}
+          onKeyDown={(event) => {
+            if (event.key === "Delete" || event.key === "Backspace") reset();
+          }}
         />
         <span className={styles.handle} />
       </div>

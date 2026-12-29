@@ -22,7 +22,7 @@
   left: 0.125rem;
 }
 
-.letter:last-child {
+.ticks + .letter {
   right: 0.125rem;
 }
 
@@ -41,6 +41,28 @@
 .center {
   stroke: var(--color-rose);
   stroke-width: 2;
+}
+
+/* Covers the marks for a moment while the mix changes. */
+.readout {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  padding-inline: 0.75rem;
+  border-radius: 1rem;
+  background: #f1e4d8;
+  color: #3a2822;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity var(--duration) var(--ease);
+}
+
+.readout[data-visible="true"] {
+  opacity: 1;
 }
 
 .slider {
@@ -128,6 +150,18 @@
     inset 1px 1px 1px rgb(255 255 255 / 95%),
     inset -1px -3px 5px rgb(196 84 122 / 45%);
   pointer-events: none;
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms ease-out;
+}
+
+.input:active + .handle {
+  box-shadow:
+    1px 3px 5px rgb(84 40 52 / 50%),
+    0 1px 2px rgb(84 40 52 / 45%),
+    inset 1px 1px 1px rgb(255 255 255 / 80%),
+    inset 0 2px 6px rgb(196 84 122 / 45%);
+  transform: scale(0.98);
 }
 
 .input:focus-visible + .handle {

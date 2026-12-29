@@ -12,7 +12,7 @@
 .list {
   display: flex;
   justify-content: center;
-  gap: clamp(1rem, 3.5vw, 3rem);
+  gap: min(3.5vw, 3rem);
   height: var(--nav-height);
   padding: 0;
   list-style: none;

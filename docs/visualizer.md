@@ -37,7 +37,8 @@ crossfader, volumes, Sound switch ────┘   (smoothing)   (numbers)   (d
 | Before playing | Complete flower, breathing by 1% |
 | Paused | Opening, turning and brightness ease back to rest |
 | Muted | Dim, turning slowly; the analyser hears silence, so nothing pulses |
-| Reduced motion | One still drawing, redrawn only when color or brightness changes |
+| Reduced motion, or Motion switched off | One still drawing, redrawn only when color or brightness changes |
+| No sound yet | Every second frame is skipped, because the flower only breathes |
 
 ## The math
 

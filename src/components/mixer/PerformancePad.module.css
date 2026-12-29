@@ -24,8 +24,15 @@
     filter var(--duration) var(--ease);
 }
 
+/* The part that sinks when the pad is hit, by a pointer or a key. */
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
 /* A glossy raised face, slightly smaller than the pad. */
-.pad::before {
+.face::before {
   content: "";
   position: absolute;
   inset: 9%;
@@ -59,8 +66,12 @@
   opacity: 0.75;
 }
 
-.flash {
-  animation: flash 420ms ease-out;
+.face[data-hit="true"] {
+  animation: press 260ms ease-out;
+}
+
+.face[data-hit="true"] .light {
+  animation: flash 480ms ease-out;
 }
 
 .pad:focus-visible {
@@ -81,5 +92,11 @@
 @keyframes flash {
   from {
     opacity: 1;
+  }
+}
+
+@keyframes press {
+  from {
+    transform: scale(0.94);
   }
 }

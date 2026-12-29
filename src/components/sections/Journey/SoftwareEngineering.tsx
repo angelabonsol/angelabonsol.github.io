@@ -11,7 +11,7 @@ export function SoftwareEngineering() {
       <Subsection title="Professional experience">
         <div>
           {experience.map((item) => (
-            <ExperienceItem key={item.organization.name} experience={item} />
+            <ExperienceItem key={`${item.organization.name} ${item.position}`} experience={item} />
           ))}
         </div>
       </Subsection>

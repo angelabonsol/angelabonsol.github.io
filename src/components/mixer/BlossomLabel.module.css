@@ -1,0 +1,57 @@
+.label {
+  position: relative;
+  width: 40%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 60%),
+    0 0 6px rgb(0 0 0 / 80%);
+}
+
+.paper {
+  fill: #f9d3dc;
+}
+
+.ring {
+  fill: none;
+  stroke: rgb(150 62 88 / 40%);
+  stroke-width: 0.5;
+}
+
+.branch,
+.twig {
+  fill: none;
+  stroke: #8a5a55;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+}
+
+.twig {
+  stroke-width: 0.7;
+}
+
+.leaf {
+  fill: #a9b596;
+}
+
+.bud {
+  fill: #e2789a;
+}
+
+.petal {
+  fill: #fff4f6;
+  stroke: #e79bb0;
+  stroke-width: 0.55;
+}
+
+.stamen {
+  stroke: #cf5f82;
+  stroke-width: 0.4;
+}
+
+.pollen {
+  fill: #c9a05f;
+}
+
+.heart {
+  fill: #c74f74;
+}

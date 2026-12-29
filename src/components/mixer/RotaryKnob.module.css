@@ -88,6 +88,27 @@
     0 0 2px rgb(70 44 30 / 60%);
 }
 
+/* A gleam that crosses the cap. It fades in place, because the light does not move. */
+.cap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, transparent 22%, rgb(255 255 255 / 60%) 40%, transparent 58%);
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.knob:active .cap::after {
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .knob:hover .cap::after {
+    opacity: 1;
+  }
+}
+
 .indicator {
   inset: 21%;
   transform: rotate(var(--angle));

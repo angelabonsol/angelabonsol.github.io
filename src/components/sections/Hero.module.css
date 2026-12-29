@@ -1,6 +1,6 @@
 .hero {
-  /* Makes the Home link scroll past the wordmark to the very top. */
-  scroll-margin-top: var(--wordmark-height);
+  /* Makes the Home link scroll past the masthead to the very top. */
+  scroll-margin-top: var(--masthead-height);
 }
 
 .columns {
@@ -11,9 +11,8 @@
 
 .photo {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 5 / 4;
   object-fit: cover;
-  object-position: 50% 35%;
 }
 
 .copy {
@@ -38,7 +37,7 @@
 
 .heading {
   margin-block: 1.25rem 1.5rem;
-  font-size: clamp(3.25rem, 21cqi, 7rem);
+  font-size: min(21cqi, 7rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
@@ -71,12 +70,11 @@
 
   .photo {
     aspect-ratio: 4 / 5;
-    object-position: 55% 50%;
   }
 
   .heading {
     margin-block: 1.5rem 1.75rem;
-    font-size: clamp(2.5rem, 12.4cqi, 5.5rem);
+    font-size: min(12.4cqi, 5.5rem);
   }
 
   .word {

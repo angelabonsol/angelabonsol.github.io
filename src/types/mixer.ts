@@ -8,6 +8,15 @@ export interface DeckInfo {
   pads: readonly string[];
 }
 
+/** Moves a record without a pointer. */
+export interface RecordHandle {
+  /** Turns it steadily until `release`. */
+  spin(direction: 1 | -1): void;
+  release(): void;
+  /** A short turn that lets go by itself. */
+  nudge(direction: 1 | -1): void;
+}
+
 /** `loading` covers starting audio and preparing the loop. Nothing is audible yet. */
 export type PlaybackStatus = "stopped" | "loading" | "playing";
 

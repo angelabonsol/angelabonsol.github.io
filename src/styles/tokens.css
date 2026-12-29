@@ -4,7 +4,7 @@
   --color-paper: #ffffff;
   --color-ink: #141214;
   --color-rose: #b92048;
-  /* Wordmark only: too low-contrast for text (2.65:1 on white, 2.14:1 on blush). */
+  /* Decorative lines only: too low-contrast for text (2.65:1 on white). */
   --color-brand-pink: #ff69b4;
   --color-blush: #fce0e6;
   /* Decorative only: gold on white is too low-contrast for text. */
@@ -23,6 +23,7 @@
 
   /* Typography (the --font-playfair and --font-dm-sans values come from next/font) */
   --font-heading: var(--font-playfair), Georgia, serif;
+  --font-heading-italic: var(--font-playfair-italic), Georgia, serif;
   --font-body: var(--font-dm-sans), system-ui, sans-serif;
   --font-script: var(--font-signature), cursive;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -33,7 +34,8 @@
   --text-section: clamp(2.5rem, 1.75rem + 3.2vw, 4.5rem);
   --text-category: clamp(1.875rem, 1.2rem + 2.8vw, 3.25rem);
   --text-subheading: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
-  --text-wordmark: 1.625rem;
+  /* Limits in vw and cqi keep enlarged text inside the screen. */
+  --text-wordmark: min(clamp(1.75rem, 8.6vw, 2.125rem), 9vw);
   --tracking-label: 0.18em;
 
   /* Spacing */
@@ -50,8 +52,8 @@
   --column-gap: 2.5rem;
   --target-min: 2.75rem;
 
-  /* Header. On desktop the wordmark row scrolls away and the nav row stays. */
-  --wordmark-height: 0rem;
+  /* Header. On desktop the masthead scrolls away and the nav row stays. */
+  --masthead-height: 0rem;
   --nav-height: 4rem;
   --divider: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
   --divider-strong: 1px solid var(--color-ink);
@@ -68,8 +70,8 @@
  */
 @media (min-width: 768px) {
   :root {
-    --text-wordmark: clamp(4rem, 9vw, 7.5rem);
-    --wordmark-height: clamp(7.5rem, 14vw, 11rem);
+    --text-wordmark: min(clamp(3.5rem, 5vw, 4.5rem), 9vw);
+    --masthead-height: 7.5rem;
     --nav-height: 3.5rem;
   }
 }

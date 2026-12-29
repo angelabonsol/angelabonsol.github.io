@@ -1,10 +1,11 @@
 .columns {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem var(--column-gap);
 }
 
 .photo {
-  --frame-ratio: 3 / 2;
+  --frame-ratio: 1;
 }
 
 .copy {
@@ -20,6 +21,14 @@
   line-height: 1.25;
 }
 
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  font-size: 1rem;
+}
+
 .signature {
   color: var(--color-rose);
   font-family: var(--font-script);
@@ -27,6 +36,22 @@
   line-height: 1;
   /* The script font draws outside its box on the left and top. */
   padding: 0.2em 0 0 0.1em;
+}
+
+.signatureImage {
+  width: auto;
+  max-width: min(100%, 20rem);
+  max-height: 8rem;
+  /* Its own shape, whatever the space. */
+  justify-self: start;
+  object-fit: contain;
+  object-position: left;
+}
+
+/* Without a photograph, the text uses the whole row. */
+.copy:only-child {
+  grid-column: 1 / -1;
+  max-width: 44rem;
 }
 
 @media (min-width: 768px) {

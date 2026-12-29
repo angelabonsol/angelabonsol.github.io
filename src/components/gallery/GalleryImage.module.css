@@ -1,0 +1,19 @@
+.picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.filled,
+.whole {
+  width: 100%;
+  height: 100%;
+}
+
+.filled {
+  object-fit: cover;
+}
+
+.whole {
+  object-fit: contain;
+}

@@ -11,4 +11,5 @@
   background: var(--frame-background, var(--color-blush));
   color: var(--frame-color, var(--color-ink));
   text-align: center;
+  overflow-wrap: anywhere;
 }

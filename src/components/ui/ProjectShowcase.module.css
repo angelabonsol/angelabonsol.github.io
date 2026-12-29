@@ -1,11 +1,13 @@
 .grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem 2rem;
 }
 
 .project,
 .featured {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 1.25rem;
 }
@@ -26,6 +28,7 @@
 
 .title {
   font-size: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
 .featured .title {

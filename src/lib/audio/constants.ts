@@ -13,6 +13,9 @@ export const SAMPLE_RATE = 44100;
 export const START_DELAY = 0.02;
 export const FADE_IN = 0.006;
 export const FADE_OUT = 0.03;
+/** Time constants for swapping a deck between its own playback and the hand. */
+export const GRAB_SMOOTHING = 0.004;
+export const RELEASE_SMOOTHING = 0.035;
 /** Time constant for knob, crossfader and mute changes. */
 export const SMOOTHING = 0.015;
 /** How long a browser may take to allow audio before it counts as a failure. */

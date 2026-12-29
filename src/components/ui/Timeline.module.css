@@ -5,6 +5,7 @@
 .entry {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   padding: 0 0 2rem 1.75rem;
 }
@@ -25,7 +26,21 @@
 }
 
 .title {
-  font-family: var(--font-heading);
   font-size: 1.5rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums;
   line-height: 1.2;
+}
+
+.role {
+  font-weight: 500;
+}
+
+.description {
+  max-width: 40rem;
+  margin-top: 0.5rem;
+}
+
+.photos {
+  margin-top: 1rem;
 }

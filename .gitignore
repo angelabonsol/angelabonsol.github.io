@@ -10,6 +10,12 @@
 next-env.d.ts
 *.tsbuildinfo
 
+# Original photographs, before npm run photos:import
+/photo-imports/
+
+# Screenshots for reviewing a release
+/review-screenshots/
+
 # Local environment files
 .env*
 

@@ -1,32 +1,28 @@
-import { PhotoGallery } from "@/components/ui/PhotoGallery";
+import { PhotoStrip } from "@/components/gallery/PhotoStrip";
 import { PressList } from "@/components/ui/PressList";
 import { Timeline } from "@/components/ui/Timeline";
 import { leadership } from "@/content/leadership";
 import styles from "./Journey.module.css";
-import { Subsection } from "./Subsection";
 
 export function WomenInTech() {
-  const { introduction, presidency, hackathon, photos, press } = leadership;
+  const { introduction, groups, press } = leadership;
   return (
     <div className={styles.panel}>
       <p className={styles.introduction}>{introduction}</p>
-      <div className={styles.halves}>
-        <Subsection title={presidency.organization}>
-          <div>
-            <p className={styles.role}>{presidency.role}</p>
-            <p>{presidency.school}</p>
-            <p className="label">{presidency.period}</p>
+      {groups.map(({ title, entries, note, album }) => (
+        <div key={title} className={`${styles.columns} ${styles.group}`}>
+          <h4 className={styles.subheading}>{title}</h4>
+          <div className={styles.subsection}>
+            <Timeline entries={entries} />
+            {note && <p>{note}</p>}
+            {album && <PhotoStrip album={album} />}
           </div>
-        </Subsection>
-        <Subsection title={hackathon.organization}>
-          <p className={styles.role}>{hackathon.role}</p>
-          <Timeline entries={hackathon.timeline} />
-        </Subsection>
-      </div>
-      <PhotoGallery photos={photos} />
-      <Subsection title="Press">
+        </div>
+      ))}
+      <div className={`${styles.columns} ${styles.group}`}>
+        <h4 className={styles.subheading}>Press</h4>
         <PressList items={press} />
-      </Subsection>
+      </div>
     </div>
   );
 }

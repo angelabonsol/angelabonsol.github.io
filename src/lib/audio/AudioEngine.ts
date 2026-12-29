@@ -6,6 +6,7 @@ import { AudioTransport } from "./AudioTransport";
 import { LOOP_SECONDS, RESUME_TIMEOUT_MS, START_DELAY } from "./constants";
 import { equalPowerGains, volumeToGain } from "./math.ts";
 import { createMixGraph, type MixGraph } from "./mixGraph";
+import { loadScratchProcessor } from "./ScratchPlayer";
 import { LOOP_SOURCES, loadSound, PAD_SOURCES } from "./sources";
 
 const DECK_IDS: readonly DeckId[] = ["a", "b"];
@@ -105,6 +106,24 @@ export class AudioEngine {
     }
   }
 
+  /**
+   * A hand takes hold of a record. This never starts audio: turning a paused record is heard
+   * only if something has already been played.
+   */
+  grabRecord(id: DeckId): void {
+    if (this.context?.state !== "running") return;
+    this.graph?.decks[id].grab(this.transport.positionAt(this.context.currentTime));
+  }
+
+  /** `offset` is how far the record has been moved since the grab, in seconds of sound. */
+  moveRecord(id: DeckId, offset: number): void {
+    this.graph?.decks[id].moveRecord(offset);
+  }
+
+  releaseRecord(id: DeckId): void {
+    this.graph?.decks[id].letGo();
+  }
+
   /** Repeats whatever last failed or was interrupted. */
   retry(): void {
     const action = this.retryAction;
@@ -154,8 +173,19 @@ export class AudioEngine {
       this.graph = createMixGraph(context, this.state);
       this.context = context;
       context.addEventListener("statechange", () => this.handleInterruption(context));
+      void this.enableScratching(context, this.graph);
     }
     return { context: this.context, graph: this.graph, ready: this.resume(this.context) };
+  }
+
+  /** Runs beside playback, which does not wait for it or depend on it. */
+  private async enableScratching(context: AudioContext, graph: MixGraph): Promise<void> {
+    try {
+      await loadScratchProcessor(context);
+      for (const id of DECK_IDS) graph.decks[id].enableScratching(await loadLoop(id));
+    } catch (error) {
+      console.info("DJ console: records will not scratch in this browser.", error);
+    }
   }
 
   private async resume(context: AudioContext): Promise<void> {
@@ -172,8 +202,13 @@ export class AudioEngine {
 
   /** A phone call or a lost audio device can stop the context while decks are playing. */
   private handleInterruption(context: AudioContext): void {
+    if (!this.isStopped(context)) return;
     const interrupted = this.playingDecks();
-    if (!this.isStopped(context) || interrupted.length === 0) return;
+    if (interrupted.length === 0) {
+      // A deck that is still loading reports its own failure, so only let go of the records.
+      for (const id of DECK_IDS) this.graph?.decks[id].cut();
+      return;
+    }
     this.stopImmediately();
     this.retryAction = () => interrupted.forEach((id) => void this.play(id));
     this.update({ problem: "interrupted" });

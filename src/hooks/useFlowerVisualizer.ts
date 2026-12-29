@@ -12,7 +12,10 @@ import {
 import { MAX_PIXEL_RATIO, QUALITY, SLOW_FRAME_MS } from "@/lib/visualization/constants";
 import { FlowerRenderer } from "@/lib/visualization/flowerRenderer";
 import type { MixerSnapshot } from "@/types/visualization";
-import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
+import { useReducedMotion } from "./useReducedMotion";
+
+/** Before any sound the flower only breathes, so half the frames look the same and cost less. */
+const IDLE_FRAME_MS = 30;
 
 /** Longest step the animation takes, so it does not leap after a stall. */
 const MAX_FRAME_MS = 100;
@@ -30,7 +33,7 @@ function readMixer(): MixerSnapshot {
 
 /** Draws the flower on a canvas, following the audio engine without re-rendering React. */
 export function useFlowerVisualizer(canvasRef: RefObject<HTMLCanvasElement | null>) {
-  const reducedMotion = usePrefersReducedMotion();
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -49,8 +52,14 @@ export function useFlowerVisualizer(canvasRef: RefObject<HTMLCanvasElement | nul
 
     const step = (now: number) => {
       const elapsed = previous === null ? 16 : now - previous;
+      const idle = audioEngine.analyser === null;
+      if (idle && previous !== null && elapsed < IDLE_FRAME_MS) {
+        frame = requestAnimationFrame(step);
+        return;
+      }
       previous = now;
-      averageFrame += (Math.min(elapsed, MAX_FRAME_MS) - averageFrame) / 60;
+      // Skipped frames are not slow frames.
+      if (!idle) averageFrame += (Math.min(elapsed, MAX_FRAME_MS) - averageFrame) / 60;
       if (averageFrame > SLOW_FRAME_MS && quality < QUALITY.length - 1) {
         quality++;
         averageFrame = 16;

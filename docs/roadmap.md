@@ -3,62 +3,49 @@
 - [x] 01 Repository migration and foundation (portfolio.css still to be supplied)
 - [x] 02 Design system, navigation and hero (built from the written spec; mockup comparison pending)
 - [x] 03 My Journey, About Me and Education (photos and mockup comparison pending)
-- [ ] 04 Interactive DJ console and mathematics
+- [x] 04 Interactive DJ console and mathematics
   - [x] 04A Interface, controls and flower (mockup comparison pending)
   - [x] 04B Audio engine (listening check pending)
   - [x] 04C Flower that responds to the music (mockup comparison pending)
-- [ ] 05 Personal gallery and contact
+  - [x] 04D Vinyl scratching, keyboard controls and polish (listening and real phone checks pending)
+- [x] 05 Off the Clock, contact and footer (cat, handmade and singing photos, and mockup comparison, pending)
 - [ ] 06 Accessibility, testing and deployment
+  - [x] 06A Technical audit. See [qa-report.md](qa-report.md)
+  - [x] 06B Search, accessibility, performance and sharing. See [seo.md](seo.md),
+    [accessibility.md](accessibility.md) and [performance.md](performance.md)
+  - [x] 06C Content, photography and recruiter review. See [content-review.md](content-review.md),
+    [recruiter-review.md](recruiter-review.md) and [launch-checklist.md](launch-checklist.md). Answers pending
+  - [x] 06C.2 Masthead, hero text, leadership and photo import
+  - [x] 06C.3 Confirmed facts, and the math section as tabs
+  - [x] 06C.4 Photographs, leadership updates and the cats' album. Visual review pending
+  - [x] 06D.1 Deployment prepared, not activated
+  - [ ] Launch
 
 ## Legacy URLs
 
-GitHub Pages serves each legacy page with and without `.html`. A Next route at
-`src/app/resume/page.tsx` exports `resume.html`, so it covers both forms.
+Each works with and without `.html`. GitHub Pages cannot send HTTP redirects, so
+`public/about.html` and the others are small pages that forward the visitor at once.
 
-| Legacy URL | Plan |
+| Legacy URL | Leads to |
 | --- | --- |
 | `/`, `/index.html` | New homepage |
-| `/about` | Redirect to the About section |
-| `/projects` | Redirect to the Journey section |
-| `/hobbies` | Redirect to the Off the Clock section |
-| `/resume` | Redirect to the résumé PDF, or keep a page |
-| `/contact` | Redirect to the Contact section |
+| `/about` | About me |
+| `/projects` | My Journey |
+| `/hobbies` | Off the clock |
+| `/contact` | Let's connect |
+| `/resume` | The résumé PDF |
 | `/images/*`, `/documents/*` | Unchanged |
-| `/style.css` | Retire |
+| `/style.css` | Retired: only the old pages used it |
 
-GitHub Pages cannot send custom HTTP redirects, so these will be small static pages that
-forward the visitor. Add each one with its target section; all must exist before launch.
+## Launch
 
-## Launch (milestone 06)
-
-Pages currently publishes the root of `master`. Merging alone therefore keeps the legacy site
-live, because its files are still at the root.
-
-1. Add a GitHub Actions workflow that installs, checks, builds and uploads `out/`.
-2. Merge to `master`.
-3. In Settings, Pages, change the source to GitHub Actions and confirm the custom domain.
-4. Run the workflow, then verify the domain, HTTPS and every legacy URL.
-5. Remove the legacy root files in a later commit.
-
-To roll back, switch the source back to the `master` branch while those files remain.
-
-## Temporary pieces
-
-`SectionPlaceholder` holds the `#contact` anchor. Replace it with the real section, keeping the
-`id`, and delete the component.
+The steps are in [deployment.md](deployment.md), and how to undo them in [rollback.md](rollback.md).
 
 ## Assets needed
 
-- A larger headshot. The current file is 554 x 487 px, which looks soft on high-density screens.
-- An updated `BonsolResume.pdf`. The `.docx` is newer.
-- A New York photograph for About. It is cropped to 4:5 on desktop and 3:2 on mobile.
-- Women in Tech and Sunflower Hack event photos, with permission from the people in them.
-- An approved Floramorie website screenshot (16:9).
-- A signature, if the script font is to be replaced.
+See [content-checklist.md](content-checklist.md), and [future-enhancements.md](future-enhancements.md) for what can wait.
 
-Every placeholder must be filled or removed before launch. To fill one, add the file to
-`public/images/` and set `image` on the slot in `src/content/`.
+## Original hobby photos
 
-## Before the gallery ships
-
-Resize the photos. The legacy set is about 50 MB, and static export does not optimize images.
+`public/images/artist`, `baker` and `mixology` are copies of the legacy originals, about 50 MB. The new site does not use them, but they keep the old `/images/*` addresses
+working. Decide before launch whether to remove these copies.

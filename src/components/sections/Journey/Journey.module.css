@@ -18,6 +18,7 @@
 }
 
 .subheading {
+  font-family: var(--font-heading-italic);
   font-size: var(--text-subheading);
   font-style: italic;
 }
@@ -27,16 +28,61 @@
   font-size: var(--text-lead);
 }
 
-.role {
-  font-size: var(--text-lead);
-  font-weight: 500;
-}
-
 .columns,
-.halves,
 .divisions {
   display: grid;
   gap: 2.5rem var(--column-gap);
+}
+
+.group {
+  padding-top: 1.5rem;
+  border-top: var(--divider);
+}
+
+/* The screenshot in its natural shape, below a quiet address bar. */
+.browser {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: var(--divider);
+  border-radius: 0.625rem;
+  text-decoration: none;
+  transition: border-color var(--duration) var(--ease);
+}
+
+.browser:hover {
+  border-color: var(--color-rose);
+}
+
+.browserBar {
+  position: relative;
+  display: block;
+  padding: 0.5rem 4rem;
+  border-bottom: var(--divider);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Three dots, drawn as one circle and its two shadows. */
+.browserBar::before {
+  --dot: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.25rem);
+  left: 0.875rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow:
+    0.8rem 0 var(--dot),
+    1.6rem 0 var(--dot);
+}
+
+.screenshot {
+  display: block;
+  width: 100%;
 }
 
 /* Floramorie's own colors, used only inside its project imagery. */
@@ -60,11 +106,7 @@
 
 @media (min-width: 768px) {
   .columns {
-    grid-template-columns: 1fr 2fr;
-  }
-
-  .halves {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 
   .divisions {

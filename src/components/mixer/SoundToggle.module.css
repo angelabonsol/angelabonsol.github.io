@@ -16,6 +16,6 @@
 }
 
 .toggle:hover,
-.toggle[aria-checked="true"] {
+.toggle[aria-checked="true"]:not([data-quiet]) {
   color: var(--color-rose);
 }

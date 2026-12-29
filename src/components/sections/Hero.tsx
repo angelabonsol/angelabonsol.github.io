@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { portfolio } from "@/content/portfolio";
 import styles from "./Hero.module.css";
 
@@ -11,7 +11,12 @@ export function Hero() {
     <section id="home" className={styles.hero} aria-labelledby="hero-heading">
       <Container>
         <div className={styles.columns}>
-          <Image {...image} alt={image.alt} preload fetchPriority="high" className={styles.photo} />
+          <ResponsiveImage
+            image={image}
+            sizes="(min-width: 768px) 38vw, 100vw"
+            priority
+            className={styles.photo}
+          />
           <div className={styles.copy}>
             <p className={`label ${styles.status}`}>{availability}</p>
             <h1 id="hero-heading" className={styles.heading}>
@@ -33,7 +38,6 @@ export function Hero() {
             </div>
           </div>
         </div>
-        <hr />
       </Container>
     </section>
   );

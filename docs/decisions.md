@@ -46,19 +46,18 @@ allows it.
 
 ## 7. Asset paths and photo metadata
 
-`public/images/` and `public/documents/` keep the legacy URLs. Ten photos contained GPS
-coordinates; those fields are blanked in the `public/` copies. Image data is unchanged.
-The root originals still contain the coordinates.
+`public/images/` and `public/documents/` keep the legacy URLs. Private camera data
+is blanked in the `public/` copies. Image data is unchanged.
 
 ## 8. Features not carried over
 
 - The contact form (`submit.form` and 100forms.com scripts), Iconify and the Font Awesome CDN.
 - The phone number, Facebook and Instagram links, unless Angela approves them.
 
-## 9. Sticky navigation, scrolling wordmark
+## 9. Sticky navigation, scrolling masthead
 
-The whole header is `position: sticky` with a negative `top` equal to the wordmark's height.
-It scrolls until the wordmark is out of view, then the navigation bar sticks. This needs no
+The whole header is `position: sticky` with a negative `top` equal to the masthead's height.
+It scrolls until the masthead is out of view, then the navigation bar sticks. This needs no
 scroll listener. The heights are tokens because `scroll-padding-top` depends on them too.
 
 ## 10. Active section
@@ -85,9 +84,8 @@ Static export does not compress images, so it was converted once. The PNG is kep
 
 ## 14. Wordmark color
 
-The wordmark uses `--color-brand-pink` (#FF69B4) at Angela's request. Its contrast is 2.65:1 on
-white and 2.14:1 on blush. WCAG exempts logos, so this is not a failure, but the small mobile
-wordmark is harder to read. Do not use this color for any other text.
+The wordmark is rose, #B92048, again. For a while it was #FF69B4, which had too little contrast for small
+text. That pink remains only in decorative lines.
 
 ## 15. Accordion
 
@@ -98,7 +96,7 @@ but animating it to its natural height is not supported consistently across brow
 ## 16. Image slots
 
 Content files describe an `ImageSlot`: a placeholder label and an optional image. Adding a photo
-is a data change, and the layout is the same before and after.
+is a data change. Without one, development shows the label and the website shows nothing.
 
 ## 17. Sources for facts
 
@@ -161,7 +159,7 @@ under test import each other with a `.ts` extension, because Node requires it.
 ## 27. Records moved by hand while changing speed
 
 Changing `playbackRate` on every frame kept restarting the animation, so records stood still and
-then jumped to full speed. `usePlatterSpin` now sets `currentTime` itself during the ramp.
+then jumped to full speed. `useVinylRotation` now sets `currentTime` itself during the ramp.
 
 ## 28. Smoothing by time, not by frame
 
@@ -178,3 +176,115 @@ nearly 60 with the same look.
 
 `updateFlower` takes numbers and changes numbers. Silence, muting, pausing, reduced motion and
 the loudest possible moment are therefore tested in milliseconds, without a browser.
+
+## 31. Scratching never leaves the shared clock
+
+While a record is held, its loop keeps running silently and a second voice plays the hand's
+movement. Letting go fades back to the loop, already in time. A scratch therefore cannot move a
+deck for good, because the decks share one clock and staying in time matters more.
+
+## 32. Our own scratch voice, on the audio thread
+
+Browsers do not reliably play a source backward, and none allows its position to be steered. The
+AudioWorklet follows the hand's position, not its speed, so sound and label always agree. If it
+cannot load, the decks still play and records only turn.
+
+## 33. The worklet is plain JavaScript in `public/`
+
+Browsers load it by address, so it has no imports and no build step. The tests load that same
+file, so what is tested is what ships.
+
+## 34. Turning a paused record does not start audio
+
+Someone may touch a record just to see whether it moves, and the page promises silence until play
+or a pad is pressed. Once audio is running, turning a paused record is heard.
+
+## 35. Our own double-tap detection
+
+Chrome sends no click event when a finger taps a slider, and `dblclick` also counts two quick drags.
+`useDoubleTap` compares the time and position of pointer events, the same for mouse and touch.
+
+## 36. Keyboard shortcuts are switched on, not assumed
+
+Single letters clash with screen readers and typing. A switch turns them on for the whole page and
+Escape turns them off. Range inputs keep their arrow keys either way.
+
+## 37. The gallery is a native scrolling list
+
+CSS scroll snapping does the swiping, so it feels like the visitor's own device and vertical
+scrolling still works. JavaScript only reads the position and moves the list for buttons and keys.
+Phone and desktop share one list, and CSS sets how many photos fit.
+
+## 38. Photos resized ahead of time
+
+A static export cannot resize images on request. A script writes three WebP sizes once, and the
+browser picks one through `srcset`. The gallery's photos went from about 50 MB to 9 MB, counting all sizes.
+`sharp`, which Next.js already installed, is now listed as a development dependency.
+
+## 39. A native dialog for the lightbox
+
+`<dialog>` keeps focus inside, closes on Escape and returns focus to the photo that opened it, all
+without a library.
+
+## 40. The floral record reads the mixer and never plays
+
+It subscribes to the audio engine for one fact, whether a deck is playing, so moving a knob does
+not re-render it. It creates no audio. It turns once every 12 seconds, because it is decoration.
+
+## 41. A switch that stops motion but not music
+
+The flower never stops by itself, so WCAG 2.2.2 asks for a way to pause it. One switch covers the
+flower and all three records. It is separate from Sound, because someone may want music without
+movement. Devices that ask for reduced motion need no switch, so they do not see one.
+
+## 42. The synthesizer and lightbox download later
+
+They are split from the first download. The synthesizer arrives when the console is near, because
+waiting for the first press would make that press feel slow. The lightbox arrives with the first photo.
+The savings are small, since React and Next.js make up most of the JavaScript.
+
+## 43. Search data leaves out employers
+
+Schema.org's `worksFor` means a current employer. Collabera is a past employer and Ally Financial was
+its client, so only the page text mentions them, where both can be described correctly.
+
+## 44. One picture for sharing, made once
+
+A static export can generate the picture during each build, but it never changes. A PNG file is
+simpler and can be reviewed. See [seo.md](seo.md).
+
+## 45. The masthead clock is empty in the HTML
+
+The page is built long before it is read, so any time in the HTML would be wrong and would not match the
+browser's. The browser fills it in, waits for each new minute, and renders one component. The time zone's
+own rules handle daylight saving.
+
+## 46. Photographs are listed in one file and appear when imported
+
+`photos.ts` lists the names, captions and descriptions, and is what the import command looks for.
+`photoManifest.ts` is written by that command and records which photos exist and their sizes. A photo needs
+a recognized name and an imported file to appear, so a missing one cannot leave a broken image. Numbered
+photos, such as `thor-04`, need no line of their own.
+
+## 47. The math is in tabs, and every panel stays on the page
+
+The section is always visible, with one of five topics showing. Hidden panels stay mounted, so a demonstration
+keeps its setting and nothing in the mixer is touched. The demonstrations are silent drawings that share the
+mixer's own functions but not its audio, so there is still one AudioContext. The text is rendered in advance;
+only the tabs and demonstrations run in the browser.
+
+## 48. Photos can be imported in part, or kept small
+
+`crop` and `maxSize` in `photos.ts` leave out what should not be published, such as names on badges, and frame
+the New York portrait from the full original instead of enlarging a copy. Originals are never changed, and a
+changed setting makes the copies again.
+
+## 49. Photos belong to the role or event they show
+
+Each timeline entry has its own small album, so a photo cannot appear under another year. The Pace Women in Tech
+photos carry no year, so they belong to the whole subsection.
+
+## 50. The cats open an album page, with the memorial apart
+
+A category with `groups` opens a page of photos by cat, and each photo opens the usual lightbox on top. Trixie
+and Jackie have their own section and their own lightbox. The three cats' photos never lead to theirs.

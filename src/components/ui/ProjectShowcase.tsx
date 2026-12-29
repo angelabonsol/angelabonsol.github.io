@@ -24,14 +24,22 @@ function ProjectEntry({ project }: { project: Project }) {
         <TechList items={technologies} />
         {links.length > 0 && (
           <ul className={styles.links}>
-            {links.map(({ label, href }) => (
-              <li key={href}>
-                <Button href={href} variant="text" arrow="up-right" external>
-                  {label}
-                  <span className="visually-hidden">: {title}</span>
-                </Button>
-              </li>
-            ))}
+            {links.map(({ label, href }) => {
+              const onThisPage = href.startsWith("/#");
+              return (
+                <li key={href}>
+                  <Button
+                    href={href}
+                    variant="text"
+                    arrow={onThisPage ? undefined : "up-right"}
+                    external={!onThisPage}
+                  >
+                    {label}
+                    <span className="visually-hidden">: {title}</span>
+                  </Button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

@@ -1,12 +1,16 @@
+import { findPhoto } from "@/lib/photos";
 import type { FloramorieContent } from "@/types/content";
 
 /** Division descriptions and statuses follow floramorie.com. */
 export const floramorie: FloramorieContent = {
-  role: "Founder & Technical Lead",
+  role: "Founder & Software Engineer Lead",
   introduction:
-    "Floramorie is a creative lifestyle company powered by its own technology. As its founder and technical lead, I bring together software engineering, creative production and community-focused learning.",
+    "Floramorie is a creative lifestyle company powered by its own technology. As its founder and software engineer lead, I bring together software engineering, creative production and community-focused learning.",
   status: "Coming soon 2027",
-  preview: { placeholder: "Floramorie website preview to come" },
+  preview: {
+    placeholder: "Floramorie website preview to come",
+    image: findPhoto("floramorie/floramorie-website")?.image,
+  },
   technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   divisions: [
     {

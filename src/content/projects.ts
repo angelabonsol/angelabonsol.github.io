@@ -1,15 +1,24 @@
 import type { Project } from "@/types/content";
 
-/** Descriptions, status and engine come from each game's itch.io page; previews are its cover. */
+/** For the games, descriptions, status and engine come from itch.io, and previews are the covers. */
 export const projects: readonly Project[] = [
   {
-    title: "Portfolio DJ mixer",
+    title: "Interactive Audio Mixer",
     description:
-      "An interactive DJ console for this website, with two turntables, a crossfader and a flower drawn from mathematics that responds to the music.",
-    preview: { placeholder: "Preview to come" },
+      "The DJ console on this page. Your browser synthesizes both tracks and keeps them on one clock, while a flower drawn from a mathematical curve responds to the music. Grab a record to scratch it.",
+    preview: {
+      placeholder: "Interactive Audio Mixer",
+      image: {
+        src: "/images/hobbies/music/interactive-mixer.webp",
+        alt: "A rose-gold DJ console with two vinyl records and a glowing pink flower on its screen",
+        width: 1728,
+        height: 921,
+      },
+    },
     technologies: ["TypeScript", "React", "Web Audio API", "Canvas"],
-    status: "In development",
+    status: "Live",
     featured: true,
+    demo: { label: "Play the mixer", href: "/#music" },
   },
   {
     title: "Sound(E)scape",

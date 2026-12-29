@@ -1,0 +1,46 @@
+.contact {
+  --text-section: clamp(3.25rem, 1.9rem + 5.9vw, 6.75rem);
+  background: var(--color-blush);
+}
+
+.columns {
+  display: grid;
+  gap: 3.5rem var(--column-gap);
+  padding-block: var(--section-space) clamp(3rem, 6vw, 5rem);
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+}
+
+.introduction {
+  max-width: 28rem;
+  margin-block: 1.5rem 2rem;
+  font-size: var(--text-lead);
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.vinyl {
+  justify-self: center;
+  width: 70%;
+}
+
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .vinyl {
+    justify-self: end;
+    width: min(100%, 27rem);
+  }
+}

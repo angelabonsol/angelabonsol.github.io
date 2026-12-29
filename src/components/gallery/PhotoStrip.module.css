@@ -1,0 +1,71 @@
+.strip {
+  /* Low enough for the widest photo to fit a phone, so all have one height. */
+  --height: min(12rem, 48vw);
+  /* Keeps the hidden button labels inside, or they would widen the page. */
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip li {
+  flex: none;
+  width: calc(var(--ratio) * var(--height));
+  max-width: 100%;
+  scroll-snap-align: start;
+}
+
+.strip button {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--color-blush);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Inside the photo, because the scrolling list would cut off an outline around it. */
+.strip button:focus-visible {
+  outline: 3px solid var(--color-rose);
+  outline-offset: -3px;
+}
+
+.strip button:focus-visible > :last-child {
+  position: relative;
+  z-index: -1;
+}
+
+.caption {
+  display: grid;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  /* Widths grow in proportion to each photo's shape, so every row has one height. */
+  .strip {
+    --height: 9rem;
+    flex-wrap: wrap;
+    row-gap: 1.25rem;
+    overflow: visible;
+  }
+
+  .strip li {
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--height));
+    /* Keeps one or two photos from growing too large. */
+    max-width: min(100%, calc(var(--ratio) * 12rem));
+  }
+}
